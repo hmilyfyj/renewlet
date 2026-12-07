@@ -135,6 +135,25 @@ func advanceBillingDate(input subscriptionRenewalInput, today string, mode renew
 	return firstCycleDateAfter(anchor, input, threshold, mode == renewalModeManual)
 }
 
+func advanceBillingDateByOneCycle(input subscriptionRenewalInput) (string, error) {
+	if input.BillingCycle == "one-time" {
+		return "", errors.New("SUBSCRIPTION_RENEWAL_ONE_TIME_NOT_RENEWABLE")
+	}
+	original, err := parseDateOnly(input.NextBillingDate)
+	if err != nil {
+		return "", err
+	}
+	anchorValue := input.NextBillingDate
+	if input.AutoCalculateNextBillingDate {
+		anchorValue = input.StartDate
+	}
+	anchor, err := parseDateOnly(anchorValue)
+	if err != nil {
+		return "", err
+	}
+	return firstCycleDateAfter(anchor, input, original, true)
+}
+
 func firstCycleDateAfter(anchor time.Time, input subscriptionRenewalInput, threshold time.Time, strict bool) (string, error) {
 	cycleCount := initialCycleCount(anchor, input, threshold, strict)
 	// 每次从原锚点夹取目标月底；月份距离已定位目标附近，最多修正一期，不能逐期遍历历史。

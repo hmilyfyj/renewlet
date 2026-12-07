@@ -225,7 +225,7 @@ func handleCustomConfigUpdate(app core.App, e *core.RequestEvent) error {
 	return apiSuccessJSON(e, http.StatusOK, customConfigResponse{Config: body.Config})
 }
 
-func handleSubscriptionCreate(app core.App, e *core.RequestEvent) error {
+func handleSubscriptionCreate(app core.App, e *core.RequestEvent, publicAPI bool) error {
 	locale := requestLocale(e.Request)
 	body, err := decodeStrictJSON[subscriptionWriteRequest](e.Request, locale)
 	if err != nil {
@@ -243,7 +243,7 @@ func handleSubscriptionCreate(app core.App, e *core.RequestEvent) error {
 	if err := app.Save(record); err != nil {
 		return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 	}
-	return apiSuccessJSON(e, http.StatusCreated, subscriptionResponse{Subscription: subscriptionAPIFromRecord(record)})
+	return subscriptionWriteResponse(e, http.StatusCreated, record, publicAPI)
 }
 
 func handleSubscriptionDelete(app core.App, e *core.RequestEvent) error {
@@ -473,6 +473,19 @@ func applySubscriptionWriteRequest(record *core.Record, body subscriptionWriteRe
 	}
 	if err := setBoolRecordField(record, "autoRenew", body.AutoRenew, false); err != nil {
 		return err
+	}
+	if body.MerchantAutoRenew.Set {
+		trimmed := strings.TrimSpace(body.MerchantAutoRenew.Value)
+		if body.MerchantAutoRenew.Null || trimmed == "" {
+			return errors.New("MERCHANT_AUTO_RENEW_INVALID")
+		}
+		normalized, err := normalizeMerchantAutoRenew(trimmed)
+		if err != nil {
+			return err
+		}
+		record.Set("merchantAutoRenew", normalized)
+	} else if create {
+		record.Set("merchantAutoRenew", merchantAutoRenewUnknown)
 	}
 	if err := setBoolRecordField(record, "autoCalculateNextBillingDate", body.AutoCalculateNextBillingDate, create); err != nil {
 		return err

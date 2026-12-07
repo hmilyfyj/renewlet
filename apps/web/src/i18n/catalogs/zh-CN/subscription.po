@@ -349,6 +349,11 @@ msgid "import.warning.aiRepeatReminderInvalid"
 msgstr "AI 返回的重复提醒设置无效，请在草稿中修正。"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:781
+msgid "subscription.payments.sourceApi"
+msgstr "API"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:431
 msgid "import.wallosGuideApiTitle"
 msgstr "API JSON"
@@ -512,6 +517,11 @@ msgstr "下次扣费"
 #: src/i18n/descriptors/subscription.ts:730
 msgid "calendar.nextBilling"
 msgstr "下次扣费"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:784
+msgid "subscription.payments.validation.nextBillingDateBeforeStart"
+msgstr "下次计费日不能早于开始日期"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:32
@@ -717,6 +727,11 @@ msgstr "使用当前值"
 #: src/i18n/descriptors/subscription.ts:152
 msgid "subscription.placeholder.name"
 msgstr "例如: Netflix, Spotify"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:770
+msgid "subscription.payments.notePlaceholder"
+msgstr "例如：信用卡账单已还、年度续费"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:156
@@ -1009,6 +1024,11 @@ msgid "subscription.addToCalendarSyncFailed"
 msgstr "加载失败"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:779
+msgid "subscription.payments.loadMore"
+msgstr "加载更多"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:94
 msgid "subscription.validation.tagTooLong"
 msgstr "单个标签不能超过 {count} 个字符"
@@ -1104,6 +1124,11 @@ msgid "import.error.sourceIdDuplicate"
 msgstr "同一个导入文件里存在重复来源 ID，请先移除重复项或跳过其中一条。"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:771
+msgid "subscription.payments.advanceToggle"
+msgstr "同时按周期自动推进下次计费日"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:25
 msgid "subscription.addToCalendarSyncStatus"
 msgstr "同步状态"
@@ -1137,6 +1162,11 @@ msgstr "周"
 #: src/i18n/descriptors/subscription.ts:454
 msgid "import.conflictDescription"
 msgstr "命中相同导入来源和来源 ID 时，可以替换当前记录或跳过。替换会覆盖完整记录，来源未记录余额时会清空现有余额。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:757
+msgid "subscription.merchantAutoRenew"
+msgstr "商户自动续费"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:170
@@ -1209,6 +1239,11 @@ msgid "subscription.addToCalendar.description.notes"
 msgstr "备注：{notes}"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:769
+msgid "subscription.payments.note"
+msgstr "备注（可选）"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:202
 msgid "subscription.copy"
 msgstr "复制"
@@ -1259,14 +1294,29 @@ msgid "subscriptions.advanced.done"
 msgstr "完成"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:768
+msgid "subscription.payments.amount"
+msgstr "实付金额"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:694
 msgid "dashboard.realTimeRates"
 msgstr "实时汇率换算 ({currency})"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:766
+msgid "subscription.payments.paidAt"
+msgstr "实际日期"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:118
 msgid "subscription.costSharing.title"
 msgstr "家庭共享"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:767
+msgid "subscription.payments.periodDate"
+msgstr "对应账期（可选）"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:485
@@ -1369,6 +1419,11 @@ msgid "subscriptions.exportMenu"
 msgstr "导出订阅"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:772
+msgid "subscription.payments.advancePreview"
+msgstr "将从 {from} 推进至 {to}"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:293
 msgid "subscriptions.bulkVisibilityConfirmSelected"
 msgstr "将更新所选 {count} 条订阅的公开可见性。"
@@ -1399,6 +1454,11 @@ msgid "aiRecognition.streamStatus.stopped"
 msgstr "已停止"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:760
+msgid "subscription.merchantAutoRenew.disabled"
+msgstr "已关闭"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:28
 msgid "subscription.addToCalendarSyncEnabled"
 msgstr "已启用"
@@ -1412,6 +1472,11 @@ msgstr "已完成"
 #: src/i18n/descriptors/subscription.ts:53
 msgid "subscription.addToCalendarOpenSystemResult"
 msgstr "已尝试打开系统日历；若未打开，请复制 URL 手动添加。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:759
+msgid "subscription.merchantAutoRenew.enabled"
+msgstr "已开启"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:657
@@ -1437,6 +1502,11 @@ msgstr "已用时 {seconds} 秒"
 #: src/i18n/descriptors/subscription.ts:584
 msgid "aiRecognition.streamDraftsSeen"
 msgstr "已看到草稿"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:776
+msgid "subscription.payments.success"
+msgstr "已记录本次还款 / 续费"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:210
@@ -1702,6 +1772,11 @@ msgstr "手动续费"
 #: src/i18n/descriptors/subscription.ts:6
 msgid "subscription.balanceDescription"
 msgstr "手动记录预付余额，不会自动扣减或计入支出。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:773
+msgid "subscription.payments.manualNextBillingDate"
+msgstr "手工指定新下次计费日（可选）"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:101
@@ -2044,6 +2119,11 @@ msgid "aiRecognition.imageOptimizeFailed"
 msgstr "无法优化这张图片，请换一张更小且清晰的截图。"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:778
+msgid "subscription.payments.loadFailed"
+msgstr "无法加载还款记录，请重试。"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:213
 msgid "subscription.renew.invalidDate"
 msgstr "无法计算续订日期，请检查订阅状态、日期与周期。"
@@ -2127,6 +2207,11 @@ msgstr "暂无未来续费或到期"
 #: src/i18n/descriptors/subscription.ts:638
 msgid "statistics.noSubscriptionData"
 msgstr "暂无订阅数据"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:777
+msgid "subscription.payments.empty"
+msgstr "暂无还款或续费记录"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:201
@@ -2262,6 +2347,11 @@ msgstr "未来 12 个月费用走势明细"
 #: src/i18n/descriptors/subscription.ts:661
 msgid "statistics.trendCashflow"
 msgstr "未来扣费"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:761
+msgid "subscription.merchantAutoRenew.unknown"
+msgstr "未知"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:499
@@ -2644,6 +2734,11 @@ msgid "import.logoClear"
 msgstr "清除 Logo"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:782
+msgid "subscription.payments.clearDate"
+msgstr "清除日期"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:317
 msgid "subscriptions.clearFilters"
 msgstr "清除筛选"
@@ -2734,6 +2829,11 @@ msgid "aiRecognition.elapsedFinal"
 msgstr "用时 {seconds} 秒"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:774
+msgid "subscription.payments.manualNextBillingDateHelp"
+msgstr "留空则保持当前下次计费日不变。"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:324
 msgid "subscriptions.category.apply"
 msgstr "确定"
@@ -2787,6 +2887,11 @@ msgstr "确认添加"
 #: src/i18n/descriptors/subscription.ts:224
 msgid "subscription.renew.submit"
 msgstr "确认续订"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:775
+msgid "subscription.payments.submit"
+msgstr "确认记录"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:384
@@ -3179,6 +3284,26 @@ msgid "subscription.addToCalendarRegenerateFailed"
 msgstr "订阅链接重新生成失败"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:763
+msgid "subscription.payments.record"
+msgstr "记录已还 / 已续"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:764
+msgid "subscription.payments.dialogTitle"
+msgstr "记录已还 / 已续 · {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:758
+msgid "subscription.merchantAutoRenewHelp"
+msgstr "记录服务商或支付渠道侧是否开启自动扣款，独立于上方账本自动推进日期。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:765
+msgid "subscription.payments.dialogDescription"
+msgstr "记录本次实际付款或还款，并可按需推进下次计费日。"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:5
 msgid "subscription.balanceEnabled"
 msgstr "记录账户余额"
@@ -3314,6 +3439,11 @@ msgid "subscription.renew.validation.currencyRequired"
 msgstr "请选择可用货币"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:783
+msgid "subscription.payments.validation.paidAtRequired"
+msgstr "请选择实际付款日期"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:753
 msgid "subscription.resumeHelp"
 msgstr "请选择恢复后的状态，并确认账单日期和试用结束日期。"
@@ -3347,6 +3477,11 @@ msgstr "账单显示已付款不等于订阅仍在生效，请根据实际服务
 #: src/i18n/descriptors/subscription.ts:8
 msgid "subscription.field.balance"
 msgstr "账户余额"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:780
+msgid "subscription.payments.periodBadge"
+msgstr "账期 {date}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:98
@@ -3472,6 +3607,11 @@ msgstr "返回输入"
 #: src/i18n/descriptors/subscription.ts:675
 msgid "statistics.trendMoreItems"
 msgstr "还有 {count} 个订阅"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:762
+msgid "subscription.payments.title"
+msgstr "还款 / 续费记录"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:386

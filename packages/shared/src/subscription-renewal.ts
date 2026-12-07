@@ -120,6 +120,18 @@ export function advanceBillingDate(
   return firstCycleDateAfter(anchor, input, threshold, strict);
 }
 
+/**
+ * 按订阅周期严格向后推进一期（用于打卡记账时同步推进下次计费日）。
+ *
+ * `autoCalculateNextBillingDate=true` 仍沿用 startDate 作周期锚点，否则以当前 nextBillingDate 为锚点。
+ */
+export function advanceBillingDateByOneCycle(input: AdvanceBillingDateInput): DateOnly {
+  assertRenewableBillingCycle(input.billingCycle);
+  const original = assertDateOnly(input.nextBillingDate);
+  const anchor = assertDateOnly(input.autoCalculateNextBillingDate ? input.startDate ?? "" : input.nextBillingDate);
+  return firstCycleDateAfter(anchor, input, original, true);
+}
+
 export interface BillingDateWindow {
   from: DateOnly;
   to: DateOnly;

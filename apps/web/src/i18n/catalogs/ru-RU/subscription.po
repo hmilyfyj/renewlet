@@ -349,6 +349,11 @@ msgid "import.warning.aiRepeatReminderInvalid"
 msgstr "ИИ вернул неверные настройки повторного напоминания. Исправьте их в черновике."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:781
+msgid "subscription.payments.sourceApi"
+msgstr "API"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:431
 msgid "import.wallosGuideApiTitle"
 msgstr "API JSON"
@@ -512,6 +517,11 @@ msgstr "Следующее списание"
 #: src/i18n/descriptors/subscription.ts:730
 msgid "calendar.nextBilling"
 msgstr "Следующее списание"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:784
+msgid "subscription.payments.validation.nextBillingDateBeforeStart"
+msgstr "Следующая дата списания не может быть раньше даты начала."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:32
@@ -717,6 +727,11 @@ msgstr "Использовать текущее значение"
 #: src/i18n/descriptors/subscription.ts:152
 msgid "subscription.placeholder.name"
 msgstr "Например, Netflix, Spotify"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:770
+msgid "subscription.payments.notePlaceholder"
+msgstr "Например: счёт карты оплачен, годовое продление"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:156
@@ -1009,6 +1024,11 @@ msgid "subscription.addToCalendarSyncFailed"
 msgstr "Не удалось загрузить"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:779
+msgid "subscription.payments.loadMore"
+msgstr "Загрузить ещё"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:94
 msgid "subscription.validation.tagTooLong"
 msgstr "Тег не может быть длиннее {count, plural, one {# символа} few {# символов} many {# символов} other {# символа}}."
@@ -1104,6 +1124,11 @@ msgid "import.error.sourceIdDuplicate"
 msgstr "В файле импорта повторяются ID источника. Удалите дубликаты или пропустите один из них."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:771
+msgid "subscription.payments.advanceToggle"
+msgstr "Перенести следующую дату списания на один период"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:25
 msgid "subscription.addToCalendarSyncStatus"
 msgstr "Статус синхронизации"
@@ -1137,6 +1162,11 @@ msgstr "нед."
 #: src/i18n/descriptors/subscription.ts:454
 msgid "import.conflictDescription"
 msgstr "Если подписка с тем же источником и ID источника уже существует, замените текущую запись или пропустите её. Замена перезаписывает всю запись: если в источнике нет баланса, текущий баланс будет удалён."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:757
+msgid "subscription.merchantAutoRenew"
+msgstr "Автопродление у продавца"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:170
@@ -1209,6 +1239,11 @@ msgid "subscription.addToCalendar.description.notes"
 msgstr "Заметки: {notes}"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:769
+msgid "subscription.payments.note"
+msgstr "Примечание (необязательно)"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:202
 msgid "subscription.copy"
 msgstr "Копировать"
@@ -1259,14 +1294,29 @@ msgid "subscriptions.advanced.done"
 msgstr "Готово"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:768
+msgid "subscription.payments.amount"
+msgstr "Фактическая сумма"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:694
 msgid "dashboard.realTimeRates"
 msgstr "Актуальные курсы валют ({currency})"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:766
+msgid "subscription.payments.paidAt"
+msgstr "Дата оплаты"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:118
 msgid "subscription.costSharing.title"
 msgstr "Семейный доступ"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:767
+msgid "subscription.payments.periodDate"
+msgstr "Расчётный период (необязательно)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:485
@@ -1369,6 +1419,11 @@ msgid "subscriptions.exportMenu"
 msgstr "Экспорт подписок"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:772
+msgid "subscription.payments.advancePreview"
+msgstr "Дата изменится с {from} на {to}"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:293
 msgid "subscriptions.bulkVisibilityConfirmSelected"
 msgstr "Видимость на публичной странице изменится для выбранных подписок: {count}."
@@ -1399,6 +1454,11 @@ msgid "aiRecognition.streamStatus.stopped"
 msgstr "Остановлено"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:760
+msgid "subscription.merchantAutoRenew.disabled"
+msgstr "Отключено"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:28
 msgid "subscription.addToCalendarSyncEnabled"
 msgstr "Включено"
@@ -1412,6 +1472,11 @@ msgstr "Готово"
 #: src/i18n/descriptors/subscription.ts:53
 msgid "subscription.addToCalendarOpenSystemResult"
 msgstr "Попытались открыть системный календарь. Если он не открылся, скопируйте URL и добавьте его вручную."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:759
+msgid "subscription.merchantAutoRenew.enabled"
+msgstr "Включено"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:657
@@ -1437,6 +1502,11 @@ msgstr "Прошло {seconds} с"
 #: src/i18n/descriptors/subscription.ts:584
 msgid "aiRecognition.streamDraftsSeen"
 msgstr "Найдено черновиков"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:776
+msgid "subscription.payments.success"
+msgstr "Оплата записана"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:210
@@ -1702,6 +1772,11 @@ msgstr "Ручное продление"
 #: src/i18n/descriptors/subscription.ts:6
 msgid "subscription.balanceDescription"
 msgstr "Предоплаченные средства, указанные вручную. Не списываются автоматически и не учитываются в расходах."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:773
+msgid "subscription.payments.manualNextBillingDate"
+msgstr "Указать новую дату списания вручную (необязательно)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:101
@@ -2044,6 +2119,11 @@ msgid "aiRecognition.imageOptimizeFailed"
 msgstr "Не удалось оптимизировать изображение. Выберите чёткий скриншот меньшего размера."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:778
+msgid "subscription.payments.loadFailed"
+msgstr "Не удалось загрузить историю оплат. Попробуйте ещё раз."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:213
 msgid "subscription.renew.invalidDate"
 msgstr "Не удалось рассчитать дату продления. Проверьте статус, даты и период подписки."
@@ -2127,6 +2207,11 @@ msgstr "Нет предстоящих продлений и окончаний �
 #: src/i18n/descriptors/subscription.ts:638
 msgid "statistics.noSubscriptionData"
 msgstr "Нет данных о подписках"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:777
+msgid "subscription.payments.empty"
+msgstr "Записей об оплатах пока нет"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:201
@@ -2262,6 +2347,11 @@ msgstr "Динамика расходов на следующие 12 месяц�
 #: src/i18n/descriptors/subscription.ts:661
 msgid "statistics.trendCashflow"
 msgstr "Предстоящие списания"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:761
+msgid "subscription.merchantAutoRenew.unknown"
+msgstr "Неизвестно"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:499
@@ -2644,6 +2734,11 @@ msgid "import.logoClear"
 msgstr "Очистить логотип"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:782
+msgid "subscription.payments.clearDate"
+msgstr "Очистить дату"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:317
 msgid "subscriptions.clearFilters"
 msgstr "Сбросить фильтры"
@@ -2734,6 +2829,11 @@ msgid "aiRecognition.elapsedFinal"
 msgstr "Заняло {seconds} с"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:774
+msgid "subscription.payments.manualNextBillingDateHelp"
+msgstr "Оставьте пустым, чтобы сохранить текущую дату списания."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:324
 msgid "subscriptions.category.apply"
 msgstr "Применить"
@@ -2787,6 +2887,11 @@ msgstr "Подтвердить добавление"
 #: src/i18n/descriptors/subscription.ts:224
 msgid "subscription.renew.submit"
 msgstr "Подтвердить продление"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:775
+msgid "subscription.payments.submit"
+msgstr "Сохранить запись"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:384
@@ -3179,6 +3284,26 @@ msgid "subscription.addToCalendarRegenerateFailed"
 msgstr "Не удалось пересоздать ссылку на календарь"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:763
+msgid "subscription.payments.record"
+msgstr "Отметить оплату"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:764
+msgid "subscription.payments.dialogTitle"
+msgstr "Отметить оплату · {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:758
+msgid "subscription.merchantAutoRenewHelp"
+msgstr "Отмечает, включено ли автосписание у сервиса или в платёжном канале, отдельно от автопереноса даты в журнале выше."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:765
+msgid "subscription.payments.dialogDescription"
+msgstr "Запишите фактическую оплату или продление и при необходимости перенесите следующую дату списания."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:5
 msgid "subscription.balanceEnabled"
 msgstr "Учитывать баланс счёта"
@@ -3314,6 +3439,11 @@ msgid "subscription.renew.validation.currencyRequired"
 msgstr "Выберите включённую валюту"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:783
+msgid "subscription.payments.validation.paidAtRequired"
+msgstr "Выберите дату фактической оплаты."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:753
 msgid "subscription.resumeHelp"
 msgstr "Выберите статус и проверьте дату платежа и дату окончания пробного периода, если она указана."
@@ -3347,6 +3477,11 @@ msgstr "Оплаченный счёт не подтверждает, что по
 #: src/i18n/descriptors/subscription.ts:8
 msgid "subscription.field.balance"
 msgstr "Баланс счёта"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:780
+msgid "subscription.payments.periodBadge"
+msgstr "Период {date}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:98
@@ -3472,6 +3607,11 @@ msgstr "Назад к вводу"
 #: src/i18n/descriptors/subscription.ts:675
 msgid "statistics.trendMoreItems"
 msgstr "Ещё {count, plural, one {# подписка} few {# подписки} many {# подписок} other {# подписки}}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:762
+msgid "subscription.payments.title"
+msgstr "История оплат и продлений"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:386

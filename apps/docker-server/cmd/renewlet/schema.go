@@ -31,6 +31,7 @@ const (
 
 var schemaAutodateCollections = []string{
 	"subscriptions",
+	"subscription_payments",
 	"subscription_scheduler_states",
 	"settings",
 	"custom_configs",
@@ -77,6 +78,9 @@ func ensureCollectionsSchema(app core.App) error {
 		return err
 	}
 	if err := ensureSubscriptionsCollection(app, users); err != nil {
+		return err
+	}
+	if err := ensureSubscriptionPaymentsCollection(app, users); err != nil {
 		return err
 	}
 	if err := ensureSubscriptionSchedulerStatesCollection(app, users); err != nil {
@@ -287,6 +291,7 @@ func ensureSubscriptionsCollection(app core.App, users *core.Collection) error {
 			&core.TextField{Name: "startDate", Max: 10, Pattern: `^$|^\d{4}-\d{2}-\d{2}$`},
 			&core.TextField{Name: "nextBillingDate", Required: true, Max: 10, Pattern: `^\d{4}-\d{2}-\d{2}$`},
 			&core.BoolField{Name: "autoRenew"},
+			&core.SelectField{Name: "merchantAutoRenew", Values: []string{merchantAutoRenewEnabled, merchantAutoRenewDisabled, merchantAutoRenewUnknown}},
 			&core.BoolField{Name: "autoCalculateNextBillingDate"},
 			&core.TextField{Name: "trialEndDate", Max: 10, Pattern: `^$|^\d{4}-\d{2}-\d{2}$`},
 			&core.URLField{Name: "website"},

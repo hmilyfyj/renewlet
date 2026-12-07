@@ -79,6 +79,7 @@ func runSchemaDataMigrations(app core.App) error {
 			},
 		},
 		{Name: "subscription_paused_reminders_v1", Run: migratePausedReminders},
+		{Name: "subscription_merchant_auto_renew_v1", Run: migrateSubscriptionMerchantAutoRenew},
 	}
 	for _, migration := range migrations {
 		var err error

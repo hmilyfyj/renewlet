@@ -442,6 +442,7 @@ export function toSubscriptionFormSubmission(formData: SubscriptionFormState): S
     startDate,
     nextBillingDate,
     autoRenew: formData.billingCycle === "one-time" ? false : formData.autoRenew,
+    merchantAutoRenew: formData.merchantAutoRenew,
     autoCalculateNextBillingDate: formData.billingCycle === "one-time" ? false : formData.autoCalculate,
     reminderDays,
     repeatReminderEnabled,

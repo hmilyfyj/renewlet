@@ -5,6 +5,7 @@ import {
   BILLING_CYCLES,
   CUSTOM_CYCLE_UNITS,
   MAX_REMINDER_DAYS,
+  MERCHANT_AUTO_RENEW_STATES,
   REPEAT_REMINDER_INTERVALS,
   REPEAT_REMINDER_WINDOWS,
   SUBSCRIPTION_STATUSES,
@@ -23,10 +24,14 @@ import {
 } from "./subscriptions";
 import { apiSuccessResponseSchema } from "./api";
 import { okResponseSchema } from "./common";
+import { subscriptionPaymentSchema } from "./subscription-payments";
 
 export const publicApiTokenPlainSchema = z.string().trim().regex(/^rlt_[A-Za-z0-9_-]{43}$/);
 export const publicApiScopeSchema = z.literal("read");
-export const publicApiScopesSchema = z.array(publicApiScopeSchema).length(1);
+export const publicApiScopesSchema = z.union([
+  z.tuple([publicApiScopeSchema]),
+  z.tuple([publicApiScopeSchema, z.literal("subscriptions:write")]),
+]);
 
 /**
  * Public API token 管理响应只返回 prefix 和元信息。
@@ -50,6 +55,10 @@ export const apiTokensListResponseSchema = apiSuccessResponseSchema(apiTokensLis
 export const apiTokenCreateRequestSchema = z.object({
   name: z.string().trim().min(1).max(80),
 }).strict();
+
+export const dockerApiTokenCreateRequestSchema = apiTokenCreateRequestSchema.extend({
+  allowWrite: z.boolean().optional(),
+});
 
 export const apiTokenCreatePayloadSchema = z.object({
   token: apiTokenSchema,
@@ -84,6 +93,7 @@ const publicApiSubscriptionBaseShape = {
   startDate: dateInputSchema.nullable(),
   nextBillingDate: dateInputSchema,
   autoRenew: z.boolean(),
+  merchantAutoRenew: z.enum(MERCHANT_AUTO_RENEW_STATES).optional(),
   autoCalculateNextBillingDate: z.boolean(),
   trialEndDate: dateInputSchema.optional(),
   website: z.string().optional(),
@@ -142,6 +152,14 @@ export const publicApiSubscriptionPayloadSchema = z.object({
 }).strict();
 export const publicApiSubscriptionResponseSchema = apiSuccessResponseSchema(publicApiSubscriptionPayloadSchema);
 
+export const publicApiSubscriptionPaymentCreatePayloadSchema = z.object({
+  payment: subscriptionPaymentSchema,
+  subscription: publicApiSubscriptionSchema,
+}).strict();
+export const publicApiSubscriptionPaymentCreateResponseSchema = apiSuccessResponseSchema(
+  publicApiSubscriptionPaymentCreatePayloadSchema,
+);
+
 export const publicApiStatusPayloadSchema = z.object({
   generatedAt: z.string().trim().min(1),
   total: z.number().int().nonnegative(),
@@ -174,6 +192,7 @@ export const publicApiDueResponseSchema = apiSuccessResponseSchema(publicApiDueP
 export type ApiToken = z.infer<typeof apiTokenSchema>;
 export type ApiTokensListResponse = z.infer<typeof apiTokensListPayloadSchema>;
 export type ApiTokenCreateRequest = z.infer<typeof apiTokenCreateRequestSchema>;
+export type DockerApiTokenCreateRequest = z.infer<typeof dockerApiTokenCreateRequestSchema>;
 export type ApiTokenCreateResponse = z.infer<typeof apiTokenCreatePayloadSchema>;
 export type PublicApiMeResponse = z.infer<typeof publicApiMePayloadSchema>;
 export type PublicApiSubscriptionsListResponse = z.infer<typeof publicApiSubscriptionsListPayloadSchema>;
@@ -181,3 +200,4 @@ export type PublicApiSubscriptionResponse = z.infer<typeof publicApiSubscription
 export type PublicApiStatusResponse = z.infer<typeof publicApiStatusPayloadSchema>;
 export type PublicApiDueItem = z.infer<typeof publicApiDueItemSchema>;
 export type PublicApiDueResponse = z.infer<typeof publicApiDuePayloadSchema>;
+export type PublicApiSubscriptionPaymentCreateResponse = z.infer<typeof publicApiSubscriptionPaymentCreatePayloadSchema>;

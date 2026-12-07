@@ -20,6 +20,7 @@ type subscriptionWriteRequest struct {
 	StartDate                    optionalJSONField[string]                 `json:"startDate"`
 	NextBillingDate              optionalJSONField[string]                 `json:"nextBillingDate"`
 	AutoRenew                    optionalJSONField[bool]                   `json:"autoRenew"`
+	MerchantAutoRenew            optionalJSONField[string]                 `json:"merchantAutoRenew"`
 	AutoCalculateNextBillingDate optionalJSONField[bool]                   `json:"autoCalculateNextBillingDate"`
 	TrialEndDate                 optionalJSONField[string]                 `json:"trialEndDate"`
 	Website                      optionalJSONField[string]                 `json:"website"`
@@ -37,7 +38,7 @@ func (r subscriptionWriteRequest) HasChanges() bool {
 	return r.Balance.Set || r.BalanceCurrency.Set || r.Name.Set || r.Logo.Set || r.Price.Set || r.Currency.Set || r.BillingCycle.Set || r.CustomDays.Set ||
 		r.CustomCycleUnit.Set || r.OneTimeTermCount.Set || r.OneTimeTermUnit.Set || r.Category.Set || r.Status.Set ||
 		r.Pinned.Set || r.PublicHidden.Set || r.PaymentMethod.Set || r.StartDate.Set || r.NextBillingDate.Set ||
-		r.AutoRenew.Set || r.AutoCalculateNextBillingDate.Set || r.TrialEndDate.Set || r.Website.Set || r.Notes.Set ||
+		r.AutoRenew.Set || r.MerchantAutoRenew.Set || r.AutoCalculateNextBillingDate.Set || r.TrialEndDate.Set || r.Website.Set || r.Notes.Set ||
 		r.Tags.Set || r.ReminderDays.Set || r.RepeatReminderEnabled.Set || r.RepeatReminderInterval.Set ||
 		r.RepeatReminderWindow.Set || r.CostSharing.Set || r.Extra.Set
 }

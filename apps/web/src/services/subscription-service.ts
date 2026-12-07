@@ -3,6 +3,7 @@ import { translate } from "@/i18n/messages";
 import { apiFetch } from "@/lib/api-client";
 import { assertDateOnly, type DateOnly } from "@/lib/time/date-only";
 import { getProductCurrentUserId } from "@/services/product-session";
+import { isCloudflareRuntime } from "@/services/runtime";
 import type {
   Subscription,
   SubscriptionCollectionItem,
@@ -46,6 +47,7 @@ type SubscriptionCollectionBaseForService = Pick<
   | "startDate"
   | "nextBillingDate"
   | "autoRenew"
+  | "merchantAutoRenew"
   | "autoCalculateNextBillingDate"
   | "pinned"
   | "publicHidden"
@@ -121,6 +123,7 @@ function fromApiSubscriptionCollectionBase(
     startDate: parsedRow.startDate === null ? null : assertDateOnly(parsedRow.startDate),
     nextBillingDate: assertDateOnly(parsedRow.nextBillingDate),
     autoRenew: parsedRow.billingCycle === "one-time" ? false : parsedRow.autoRenew,
+    ...(parsedRow.merchantAutoRenew !== undefined ? { merchantAutoRenew: parsedRow.merchantAutoRenew } : {}),
     autoCalculateNextBillingDate: parsedRow.billingCycle === "one-time"
       ? false
       : parsedRow.autoCalculateNextBillingDate,
@@ -222,6 +225,9 @@ function toSubscriptionFormPayload(submission: SubscriptionFormSubmission) {
     startDate: submission.startDate,
     nextBillingDate: submission.nextBillingDate,
     autoRenew: submission.billingCycle === "one-time" ? false : submission.autoRenew,
+    ...(!isCloudflareRuntime && submission.merchantAutoRenew !== undefined
+      ? { merchantAutoRenew: submission.merchantAutoRenew }
+      : {}),
     autoCalculateNextBillingDate: submission.autoCalculateNextBillingDate,
     publicHidden: submission.publicHidden,
     website: submission.website ?? null,
