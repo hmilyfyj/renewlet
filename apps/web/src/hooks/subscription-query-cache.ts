@@ -21,6 +21,7 @@ export const subscriptionQueryKeys = {
   facets: ["subscriptions", "collections", "facets"] as const,
   details: ["subscriptions", "details"] as const,
   detail: (id: string) => ["subscriptions", "details", id] as const,
+  payments: (id: string) => ["subscriptions", "payments", id] as const,
 };
 
 export function invalidateSubscriptionCollections(queryClient: QueryClient) {

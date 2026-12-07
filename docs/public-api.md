@@ -2,7 +2,7 @@
 
 # Renewlet Public API
 
-Renewlet Public API is scoped to the owner of the token. Tokens are read-only by default. On Docker, select **Allow subscription writes** when creating a token to enable subscription creation and edits. Cloudflare remains read-only.
+Renewlet Public API is scoped to the owner of the token. Tokens are read-only by default. On Docker, select **Allow subscription writes** when creating a token to enable subscription creation, edits (including `publicHidden` and `merchantAutoRenew`), and payment / renewal check-ins. Cloudflare remains read-only.
 
 Create a token in Settings, then send it as a bearer token:
 
@@ -84,6 +84,7 @@ Success response example:
         "startDate": "2026-01-01",
         "nextBillingDate": "2026-09-01",
         "autoRenew": false,
+        "merchantAutoRenew": "unknown",
         "autoCalculateNextBillingDate": true,
         "tags": [
           "dev"
@@ -114,7 +115,7 @@ None.
 Example:
 
 ```bash
-curl -H "Authorization: Bearer rlt_your_token" -X POST -H "Content-Type: application/json" --data '{"name":"GitHub","price":"12","currency":"USD","billingCycle":"monthly","category":"developer_tools","status":"active","nextBillingDate":"2026-09-01","autoCalculateNextBillingDate":false,"reminderDays":3,"repeatReminderEnabled":false,"repeatReminderInterval":"1h","repeatReminderWindow":"72h"}' "https://renewlet.example.com/api/public/v1/subscriptions"
+curl -H "Authorization: Bearer rlt_your_token" -X POST -H "Content-Type: application/json" --data '{"name":"GitHub","price":"12","currency":"USD","billingCycle":"monthly","category":"developer_tools","status":"active","nextBillingDate":"2026-09-01","publicHidden":true,"merchantAutoRenew":"disabled","autoCalculateNextBillingDate":false,"reminderDays":3,"repeatReminderEnabled":false,"repeatReminderInterval":"1h","repeatReminderWindow":"72h"}' "https://renewlet.example.com/api/public/v1/subscriptions"
 ```
 
 Success response example:
@@ -134,10 +135,11 @@ Success response example:
       "category": "developer_tools",
       "status": "active",
       "pinned": false,
-      "publicHidden": false,
+      "publicHidden": true,
       "startDate": null,
       "nextBillingDate": "2026-09-01",
       "autoRenew": false,
+      "merchantAutoRenew": "disabled",
       "autoCalculateNextBillingDate": false,
       "tags": [
         "dev"
@@ -191,6 +193,7 @@ Success response example:
       "startDate": "2026-01-01",
       "nextBillingDate": "2026-09-01",
       "autoRenew": false,
+      "merchantAutoRenew": "unknown",
       "autoCalculateNextBillingDate": true,
       "tags": [
         "dev"
@@ -209,7 +212,7 @@ Success response example:
 
 ### PATCH `/api/public/v1/subscriptions/{id}`
 
-Docker only. Requires `subscriptions:write`. Send only the fields to change. To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`. Public visibility cannot be changed through this API.
+Docker only. Requires `subscriptions:write`. Send only the fields to change, including `publicHidden` and `merchantAutoRenew` (`enabled`, `disabled`, or `unknown`). To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`.
 
 Parameters:
 
@@ -220,7 +223,7 @@ Parameters:
 Example:
 
 ```bash
-curl -H "Authorization: Bearer rlt_your_token" -X PATCH -H "Content-Type: application/json" --data '{"notes":"Managed by automation"}' "https://renewlet.example.com/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE"
+curl -H "Authorization: Bearer rlt_your_token" -X PATCH -H "Content-Type: application/json" --data '{"notes":"Managed by automation","publicHidden":true,"merchantAutoRenew":"enabled"}' "https://renewlet.example.com/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE"
 ```
 
 Success response example:
@@ -240,10 +243,11 @@ Success response example:
       "category": "developer_tools",
       "status": "active",
       "pinned": false,
-      "publicHidden": false,
+      "publicHidden": true,
       "startDate": "2026-01-01",
       "nextBillingDate": "2026-09-01",
       "autoRenew": false,
+      "merchantAutoRenew": "enabled",
       "autoCalculateNextBillingDate": true,
       "tags": [
         "dev"
@@ -256,6 +260,114 @@ Success response example:
       "createdAt": "2026-08-01T00:00:00.000Z",
       "updatedAt": "2026-08-01T00:00:00.000Z",
       "notes": "Managed by automation"
+    }
+  }
+}
+```
+
+### GET `/api/public/v1/subscriptions/{id}/payments`
+
+Docker only. Returns owner-scoped payment / renewal check-in history for one subscription in reverse chronological order (`paidAt DESC, created DESC, id DESC`). Foreign or missing subscription ids return 404.
+
+Parameters:
+
+| Name | In | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `path` | yes | Subscription id from the list endpoint. |
+| `limit` | `query` | no | Page size. The default is 50 and the maximum is 100. |
+| `cursor` | `query` | no | Opaque cursor returned as `data.nextCursor` from the previous page. |
+
+Example:
+
+```bash
+curl -H "Authorization: Bearer rlt_your_token" "https://renewlet.example.com/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE/payments?limit=20"
+```
+
+Success response example:
+
+```json
+{
+  "ok": true,
+  "data": {
+    "payments": [
+      {
+        "id": "pay_01HZY7YQ7EXAMPLE",
+        "subscriptionId": "sub_01HZY7YQ7EXAMPLE",
+        "paidAt": "2026-09-01",
+        "periodDate": "2026-09-01",
+        "amount": "12",
+        "currency": "USD",
+        "note": "Paid via card",
+        "source": "api",
+        "createdAt": "2026-09-01T08:00:00.000Z"
+      }
+    ],
+    "nextCursor": null,
+    "total": 1
+  }
+}
+```
+
+### POST `/api/public/v1/subscriptions/{id}/payments`
+
+Docker only. Requires `subscriptions:write`. Records a payment/repayment check-in (`source: "api"`) and optionally advances `nextBillingDate` by one billing cycle (`advanceNextBillingDate: true`) or sets an explicit `nextBillingDate`.
+
+Parameters:
+
+| Name | In | Required | Description |
+| --- | --- | --- | --- |
+| `id` | `path` | yes | Subscription id from the list endpoint. |
+
+Example:
+
+```bash
+curl -H "Authorization: Bearer rlt_your_token" -X POST -H "Content-Type: application/json" --data '{"paidAt":"2026-09-01","periodDate":"2026-09-01","amount":"12","currency":"USD","note":"Paid via card","advanceNextBillingDate":true}' "https://renewlet.example.com/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE/payments"
+```
+
+Success response example:
+
+```json
+{
+  "ok": true,
+  "data": {
+    "payment": {
+      "id": "pay_01HZY7YQ7EXAMPLE",
+      "subscriptionId": "sub_01HZY7YQ7EXAMPLE",
+      "paidAt": "2026-09-01",
+      "periodDate": "2026-09-01",
+      "amount": "12",
+      "currency": "USD",
+      "note": "Paid via card",
+      "source": "api",
+      "createdAt": "2026-09-01T08:00:00.000Z"
+    },
+    "subscription": {
+      "id": "sub_01HZY7YQ7EXAMPLE",
+      "name": "GitHub",
+      "price": "12",
+      "currency": "USD",
+      "balance": "50.123456",
+      "balanceCurrency": "EUR",
+      "billingCycle": "monthly",
+      "category": "developer_tools",
+      "status": "active",
+      "pinned": false,
+      "publicHidden": false,
+      "startDate": "2026-01-01",
+      "nextBillingDate": "2026-10-01",
+      "autoRenew": false,
+      "merchantAutoRenew": "unknown",
+      "autoCalculateNextBillingDate": true,
+      "tags": [
+        "dev"
+      ],
+      "reminderDays": 3,
+      "repeatReminderEnabled": false,
+      "repeatReminderInterval": "1h",
+      "repeatReminderWindow": "72h",
+      "extra": {},
+      "createdAt": "2026-08-01T00:00:00.000Z",
+      "updatedAt": "2026-08-01T00:00:00.000Z"
     }
   }
 }
@@ -337,6 +449,7 @@ Success response example:
           "startDate": "2026-01-01",
           "nextBillingDate": "2026-09-01",
           "autoRenew": false,
+          "merchantAutoRenew": "unknown",
           "autoCalculateNextBillingDate": true,
           "tags": [
             "dev"

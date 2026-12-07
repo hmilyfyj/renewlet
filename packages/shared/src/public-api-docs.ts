@@ -2,10 +2,16 @@ import { z, type ZodType } from "zod";
 import { apiErrorResponseSchema } from "./schemas/errors";
 import { subscriptionCreateBodySchema, subscriptionUpdateBodySchema } from "./schemas/subscriptions";
 import {
+  subscriptionPaymentCreateBodySchema,
+  subscriptionPaymentsListQuerySchema,
+  subscriptionPaymentsListResponseSchema,
+} from "./schemas/subscription-payments";
+import {
   publicApiDueQuerySchema,
   publicApiDueResponseSchema,
   publicApiMeResponseSchema,
   publicApiStatusResponseSchema,
+  publicApiSubscriptionPaymentCreateResponseSchema,
   publicApiSubscriptionResponseSchema,
   publicApiSubscriptionsListResponseSchema,
   publicApiSubscriptionsQuerySchema,
@@ -52,9 +58,13 @@ export const publicApiDocumentationSchemas = {
   PublicApiMeResponse: publicApiMeResponseSchema,
   PublicApiSubscriptionsListResponse: publicApiSubscriptionsListResponseSchema,
   PublicApiSubscriptionResponse: publicApiSubscriptionResponseSchema,
-  PublicApiSubscriptionCreateBody: z.strictObject(subscriptionCreateBodySchema.shape).omit({ publicHidden: true })
-    .partial({ startDate: true, pinned: true, autoRenew: true }),
-  PublicApiSubscriptionUpdateBody: z.strictObject(subscriptionUpdateBodySchema.shape).omit({ publicHidden: true }),
+  PublicApiSubscriptionCreateBody: z.strictObject(subscriptionCreateBodySchema.shape)
+    .partial({ startDate: true, pinned: true, autoRenew: true, publicHidden: true }),
+  PublicApiSubscriptionUpdateBody: z.strictObject(subscriptionUpdateBodySchema.shape),
+  PublicApiSubscriptionPaymentsQuery: subscriptionPaymentsListQuerySchema,
+  PublicApiSubscriptionPaymentsListResponse: subscriptionPaymentsListResponseSchema,
+  PublicApiSubscriptionPaymentCreateBody: subscriptionPaymentCreateBodySchema,
+  PublicApiSubscriptionPaymentCreateResponse: publicApiSubscriptionPaymentCreateResponseSchema,
   PublicApiStatusResponse: publicApiStatusResponseSchema,
   PublicApiDueResponse: publicApiDueResponseSchema,
 } as const satisfies Record<string, ZodType>;
@@ -74,6 +84,7 @@ const sampleSubscription = {
   startDate: "2026-01-01",
   nextBillingDate: "2026-09-01",
   autoRenew: false,
+  merchantAutoRenew: "unknown",
   autoCalculateNextBillingDate: true,
   tags: ["dev"],
   reminderDays: 3,
@@ -83,6 +94,18 @@ const sampleSubscription = {
   extra: {},
   createdAt: "2026-08-01T00:00:00.000Z",
   updatedAt: "2026-08-01T00:00:00.000Z",
+};
+
+const samplePayment = {
+  id: "pay_01HZY7YQ7EXAMPLE",
+  subscriptionId: sampleSubscription.id,
+  paidAt: "2026-09-01",
+  periodDate: "2026-09-01",
+  amount: "12",
+  currency: "USD",
+  note: "Paid via card",
+  source: "api",
+  createdAt: "2026-09-01T08:00:00.000Z",
 };
 
 const subscriptionIdParameter = {
@@ -163,6 +186,8 @@ export const publicApiEndpointDocs = [
         category: sampleSubscription.category,
         status: sampleSubscription.status,
         nextBillingDate: sampleSubscription.nextBillingDate,
+        publicHidden: true,
+        merchantAutoRenew: "disabled",
         autoCalculateNextBillingDate: false,
         reminderDays: sampleSubscription.reminderDays,
         repeatReminderEnabled: sampleSubscription.repeatReminderEnabled,
@@ -172,7 +197,18 @@ export const publicApiEndpointDocs = [
     },
     responseSchemaName: "PublicApiSubscriptionResponse",
     exampleUrl: "/api/public/v1/subscriptions",
-    successExample: { ok: true, data: { subscription: { ...sampleSubscription, startDate: null, autoCalculateNextBillingDate: false } } },
+    successExample: {
+      ok: true,
+      data: {
+        subscription: {
+          ...sampleSubscription,
+          startDate: null,
+          publicHidden: true,
+          merchantAutoRenew: "disabled",
+          autoCalculateNextBillingDate: false,
+        },
+      },
+    },
     errorStatuses: [400, 401, 403],
   },
   {
@@ -192,14 +228,98 @@ export const publicApiEndpointDocs = [
     path: "/api/public/v1/subscriptions/{id}",
     operationId: "updatePublicApiSubscription",
     summary: "Edit a subscription (Docker only)",
-    description: "Docker only. Requires `subscriptions:write`. Send only the fields to change. To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`. Public visibility cannot be changed through this API.",
+    description: "Docker only. Requires `subscriptions:write`. Send only the fields to change, including `publicHidden` and `merchantAutoRenew` (`enabled`, `disabled`, or `unknown`). To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`.",
     dockerOnly: true,
     parameters: [subscriptionIdParameter],
-    requestBody: { schemaName: "PublicApiSubscriptionUpdateBody", example: { notes: "Managed by automation" } },
+    requestBody: {
+      schemaName: "PublicApiSubscriptionUpdateBody",
+      example: { notes: "Managed by automation", publicHidden: true, merchantAutoRenew: "enabled" },
+    },
     responseSchemaName: "PublicApiSubscriptionResponse",
     exampleUrl: "/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE",
-    successExample: { ok: true, data: { subscription: { ...sampleSubscription, notes: "Managed by automation" } } },
+    successExample: {
+      ok: true,
+      data: {
+        subscription: {
+          ...sampleSubscription,
+          notes: "Managed by automation",
+          publicHidden: true,
+          merchantAutoRenew: "enabled",
+        },
+      },
+    },
     errorStatuses: [400, 401, 403, 404, 409],
+  },
+  {
+    method: "get",
+    path: "/api/public/v1/subscriptions/{id}/payments",
+    operationId: "listPublicApiSubscriptionPayments",
+    summary: "List payment history for a subscription (Docker only)",
+    description: "Docker only. Returns owner-scoped payment / renewal check-in history for one subscription in reverse chronological order (`paidAt DESC, created DESC, id DESC`). Foreign or missing subscription ids return 404.",
+    dockerOnly: true,
+    responseSchemaName: "PublicApiSubscriptionPaymentsListResponse",
+    parameters: [
+      subscriptionIdParameter,
+      {
+        name: "limit",
+        in: "query",
+        required: false,
+        description: "Page size. The default is 50 and the maximum is 100.",
+        schemaName: "PublicApiSubscriptionPaymentsQuery",
+        schemaProperty: "limit",
+        example: 20,
+      },
+      {
+        name: "cursor",
+        in: "query",
+        required: false,
+        description: "Opaque cursor returned as `data.nextCursor` from the previous page.",
+        schemaName: "PublicApiSubscriptionPaymentsQuery",
+        schemaProperty: "cursor",
+        example: "eyJwYWlkQXQiOiIyMDI2LTA5LTAxIiwiY3JlYXRlZEF0IjoiMjAyNi0wOS0wMSAwODowMDowMC4wMDBaIiwiaWQiOiJwYXkifQ==",
+      },
+    ],
+    exampleUrl: "/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE/payments?limit=20",
+    successExample: {
+      ok: true,
+      data: {
+        payments: [samplePayment],
+        nextCursor: null,
+        total: 1,
+      },
+    },
+    errorStatuses: [400, 401, 404],
+  },
+  {
+    method: "post",
+    path: "/api/public/v1/subscriptions/{id}/payments",
+    operationId: "createPublicApiSubscriptionPayment",
+    summary: "Record a payment or renewal check-in (Docker only)",
+    description: "Docker only. Requires `subscriptions:write`. Records a payment/repayment check-in (`source: \"api\"`) and optionally advances `nextBillingDate` by one billing cycle (`advanceNextBillingDate: true`) or sets an explicit `nextBillingDate`.",
+    dockerOnly: true,
+    successStatus: 201,
+    parameters: [subscriptionIdParameter],
+    requestBody: {
+      schemaName: "PublicApiSubscriptionPaymentCreateBody",
+      example: {
+        paidAt: "2026-09-01",
+        periodDate: "2026-09-01",
+        amount: "12",
+        currency: "USD",
+        note: "Paid via card",
+        advanceNextBillingDate: true,
+      },
+    },
+    responseSchemaName: "PublicApiSubscriptionPaymentCreateResponse",
+    exampleUrl: "/api/public/v1/subscriptions/sub_01HZY7YQ7EXAMPLE/payments",
+    successExample: {
+      ok: true,
+      data: {
+        payment: samplePayment,
+        subscription: { ...sampleSubscription, nextBillingDate: "2026-10-01" },
+      },
+    },
+    errorStatuses: [400, 401, 403, 404],
   },
   {
     method: "get",

@@ -4,9 +4,9 @@
  * 架构位置：列表、仪表盘和日历共用这一份只读详情，编辑仍交回页面级 CRUD 控制器。
  * 注意：金额、周期、状态和提醒标签必须继续复用订阅 domain 常量，避免不同入口展示口径分叉。
  */
-import { useRef, useState, type ReactNode } from "react";
-import { CalendarPlus, Edit2, ExternalLink, RotateCw } from "lucide-react";
-import type { Subscription, SubscriptionCollectionItem } from "@/types/subscription";
+import { lazy, Suspense, useRef, useState, type ReactNode } from "react";
+import { CalendarPlus, CheckCircle2, Edit2, ExternalLink, RotateCw } from "lucide-react";
+import type { MerchantAutoRenew, Subscription, SubscriptionCollectionItem } from "@/types/subscription";
 import {
   DEFAULT_NOTIFICATION_REMINDER_DAYS,
   DISABLED_REMINDER_DAYS,
@@ -15,6 +15,13 @@ import {
 import { AddToCalendarDialog } from "@/components/add-to-calendar-dialog";
 import { preloadRenewSubscriptionDialog } from "@/components/renew-subscription-dialog-loader";
 import { SubscriptionLogo } from "@/components/subscription-logo";
+
+const LazySubscriptionPaymentHistory = lazy(() =>
+  import("@/components/subscription-payment-history").then((module) => ({ default: module.SubscriptionPaymentHistory })),
+);
+const LazyRecordPaymentDialog = lazy(() =>
+  import("@/components/record-payment-dialog").then((module) => ({ default: module.RecordPaymentDialog })),
+);
 import {
   createSubscriptionDetailLoadingSlots,
   SubscriptionDetailScaffold,
@@ -43,6 +50,7 @@ import {
   type SubscriptionCurrencyConverter,
 } from "@/modules/subscriptions/domain/subscription-price-reference";
 import { getEffectiveSubscriptionStatus } from "@/modules/subscriptions/domain/subscription-status";
+import { isCloudflareRuntime } from "@/services/runtime";
 import { isManualRenewEligible } from "@renewlet/shared/subscription-renewal";
 import { calculateCostSharingSummary } from "@renewlet/shared/cost-sharing";
 
@@ -73,6 +81,7 @@ interface SubscriptionDetailContentProps {
   onEditSubscription?: (subscription: Subscription) => void;
   onRenewSubscription?: (id: string, restoreTarget?: HTMLElement | null) => void;
   onAddToCalendar: () => void;
+  onRecordPayment: () => void;
   currencyConvert: SubscriptionCurrencyConverter;
   currencyRatesReady: boolean;
   priceReferenceCurrency: string | null;
@@ -123,6 +132,7 @@ function SubscriptionDetailContent({
   onEditSubscription,
   onRenewSubscription,
   onAddToCalendar,
+  onRecordPayment,
   currencyConvert,
   currencyRatesReady,
   priceReferenceCurrency,
@@ -178,6 +188,12 @@ function SubscriptionDetailContent({
     : subscription.autoRenew
       ? t("subscription.renewal.auto")
       : t("subscription.renewal.manual");
+  const merchantAutoRenew: MerchantAutoRenew = subscription.merchantAutoRenew ?? "unknown";
+  const merchantAutoRenewLabel = merchantAutoRenew === "enabled"
+    ? t("subscription.merchantAutoRenew.enabled")
+    : merchantAutoRenew === "disabled"
+      ? t("subscription.merchantAutoRenew.disabled")
+      : t("subscription.merchantAutoRenew.unknown");
   const nextBillingLabel =
     isBuyout
       ? t("subscription.detail.purchaseDate")
@@ -288,6 +304,17 @@ function SubscriptionDetailContent({
               {renewalLabel}
             </Badge>
           </DetailRow>
+          {!isCloudflareRuntime && subscription.billingCycle !== "one-time" ? (
+            <DetailRow label={t("subscription.merchantAutoRenew")}>
+              <Badge
+                variant={merchantAutoRenew === "enabled" ? "outline" : "secondary"}
+                className="w-fit sm:ml-auto"
+                data-testid="subscription-detail-merchant-auto-renew"
+              >
+                {merchantAutoRenewLabel}
+              </Badge>
+            </DetailRow>
+          ) : null}
           <DetailRow label={t("subscription.detail.publicVisibility")}>
             <Badge variant={subscription.publicHidden ? "secondary" : "outline"} className="w-fit sm:ml-auto">
               {subscription.publicHidden ? t("subscription.publicVisibilityHidden") : t("subscription.publicVisibilityVisible")}
@@ -329,6 +356,11 @@ function SubscriptionDetailContent({
               </div>
             </div>
           ) : null}
+          {!isCloudflareRuntime ? (
+            <Suspense fallback={null}>
+              <LazySubscriptionPaymentHistory subscription={subscription} onRecordPayment={onRecordPayment} />
+            </Suspense>
+          ) : null}
         </>
       )}
       actions={(
@@ -340,6 +372,12 @@ function SubscriptionDetailContent({
             <Button variant="outline" className="w-full justify-center border-border sm:w-auto" onClick={onAddToCalendar}>
               <CalendarPlus className="h-4 w-4" />
               {t("subscription.addToCalendar")}
+            </Button>
+          ) : null}
+          {!isCloudflareRuntime ? (
+            <Button variant="outline" className="w-full justify-center border-border sm:w-auto" onClick={onRecordPayment}>
+              <CheckCircle2 className="h-4 w-4" />
+              {t("subscription.payments.record")}
             </Button>
           ) : null}
           {canManualRenew ? (
@@ -390,6 +428,8 @@ export function SubscriptionDetailDialog({
   const suppressDetailFocusRestoreRef = useRef(false);
   const [showAddToCalendarDialog, setShowAddToCalendarDialog] = useState(false);
   const [calendarSubscription, setCalendarSubscription] = useState<Subscription | null>(null);
+  const [showRecordPaymentDialog, setShowRecordPaymentDialog] = useState(false);
+  const [paymentSubscription, setPaymentSubscription] = useState<Subscription | null>(null);
   const titleSubscription = subscription ?? loadingPreview;
   const title = titleSubscription?.name ?? t("subscription.detailFallbackTitle");
   const description = titleSubscription
@@ -440,6 +480,19 @@ export function SubscriptionDetailDialog({
       setCalendarSubscription(null);
     }
   };
+  const openRecordPayment = () => {
+    if (!subscription) return;
+    suppressDetailFocusRestoreRef.current = true;
+    setPaymentSubscription(subscription);
+    setShowRecordPaymentDialog(true);
+    closeDetail();
+  };
+  const handleRecordPaymentOpenChange = (nextOpen: boolean) => {
+    setShowRecordPaymentDialog(nextOpen);
+    if (!nextOpen) {
+      setPaymentSubscription(null);
+    }
+  };
   const editFromDetail = (nextSubscription: Subscription) => {
     suppressDetailFocusRestoreRef.current = true;
     onEditSubscription?.(nextSubscription);
@@ -460,6 +513,7 @@ export function SubscriptionDetailDialog({
       today={today}
       onClose={closeDetail}
       onAddToCalendar={openAddToCalendar}
+      onRecordPayment={openRecordPayment}
       currencyConvert={currencyConvert}
       currencyRatesReady={currencyRatesReady}
       priceReferenceCurrency={priceReferenceCurrency}
@@ -554,6 +608,16 @@ export function SubscriptionDetailDialog({
           subscription={calendarSubscription}
           loadingPreview={calendarSubscription}
         />
+      ) : null}
+      {showRecordPaymentDialog ? (
+        <Suspense fallback={null}>
+          <LazyRecordPaymentDialog
+            open={showRecordPaymentDialog}
+            onOpenChange={handleRecordPaymentOpenChange}
+            subscription={paymentSubscription}
+            today={today}
+          />
+        </Suspense>
       ) : null}
     </>
   );

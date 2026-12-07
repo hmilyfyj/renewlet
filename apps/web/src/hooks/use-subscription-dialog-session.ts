@@ -214,6 +214,7 @@ function isCreateFormPristine(formData: SubscriptionFormState): boolean {
     formData.startDate === baseline.startDate &&
     formData.nextBillingDate === baseline.nextBillingDate &&
     formData.autoRenew === baseline.autoRenew &&
+    formData.merchantAutoRenew === baseline.merchantAutoRenew &&
     formData.autoCalculate === baseline.autoCalculate &&
     formData.reminderType === baseline.reminderType &&
     formData.reminderDays === baseline.reminderDays &&
@@ -256,6 +257,7 @@ export function subscriptionToFormState(subscription: Subscription): Subscriptio
     startDate: subscription.startDate ?? undefined,
     nextBillingDate: subscription.nextBillingDate,
     autoRenew: subscription.billingCycle === "one-time" ? false : subscription.autoRenew,
+    merchantAutoRenew: subscription.merchantAutoRenew ?? "unknown",
     autoCalculate: subscription.autoCalculateNextBillingDate,
     reminderType: isDisabledReminder ? "disabled" : isInheritReminder ? "inherit" : isPresetReminder ? "preset" : "custom",
     reminderDays: isDisabledReminder ? String(DISABLED_REMINDER_DAYS) : isInheritReminder ? String(INHERIT_REMINDER_DAYS) : isPresetReminder ? subscription.reminderDays.toString() : "3",

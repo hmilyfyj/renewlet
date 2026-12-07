@@ -14,6 +14,7 @@ import { LogoPicker } from "@/components/logo-picker";
 import { SubscriptionBalanceFields } from "@/components/subscription-balance-fields";
 import { CostSharingFields } from "@/components/subscription-cost-sharing-fields";
 import { SubscriptionFormDateFields } from "@/components/subscription-form-date-fields";
+import { SubscriptionRenewalFields } from "@/components/subscription-renewal-fields";
 import { SubscriptionPaymentMethodSelect } from "@/components/subscription-payment-method-select";
 import { SubscriptionTagInput } from "@/components/subscription-tag-input";
 import type {
@@ -525,22 +526,7 @@ export const SubscriptionFormFields = memo(function SubscriptionFormFields({
         </div>
       )}
 
-      {formData.billingCycle !== "one-time" ? (
-        <div className="flex items-center justify-between gap-4 rounded-lg border border-border bg-secondary/30 p-3">
-          <div className="min-w-0">
-            <Label htmlFor={id("autoRenew")} className="cursor-pointer text-sm font-medium">
-              {t("subscription.autoRenew")}
-            </Label>
-            <p className="mt-1 text-xs leading-5 text-muted-foreground">{t("subscription.autoRenewHelp")}</p>
-          </div>
-          <Switch
-            id={id("autoRenew")}
-            checked={formData.autoRenew}
-            onCheckedChange={(checked) => update("autoRenew", checked)}
-            aria-label={t("subscription.autoRenew")}
-          />
-        </div>
-      ) : null}
+      <SubscriptionRenewalFields id={id} formData={formData} update={update} />
 
       {formData.editSource?.status === "paused" && formData.status === "trial" && (
         <FormField id={id("trialEndDate")} label={t("subscription.detail.trialEndDate")} error={errors.trialEndDate}>

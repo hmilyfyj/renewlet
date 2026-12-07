@@ -349,6 +349,11 @@ msgid "import.warning.aiRepeatReminderInvalid"
 msgstr "AI returned invalid repeat reminder settings. Fix them in the draft."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:781
+msgid "subscription.payments.sourceApi"
+msgstr "API"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:431
 msgid "import.wallosGuideApiTitle"
 msgstr "API JSON"
@@ -512,6 +517,11 @@ msgstr "Next billing"
 #: src/i18n/descriptors/subscription.ts:730
 msgid "calendar.nextBilling"
 msgstr "Next billing"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:784
+msgid "subscription.payments.validation.nextBillingDateBeforeStart"
+msgstr "Next billing date cannot be earlier than start date."
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:32
@@ -717,6 +727,11 @@ msgstr "Use current value"
 #: src/i18n/descriptors/subscription.ts:152
 msgid "subscription.placeholder.name"
 msgstr "e.g. Netflix, Spotify"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:770
+msgid "subscription.payments.notePlaceholder"
+msgstr "e.g. Card bill paid, annual renewal"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:156
@@ -1009,6 +1024,11 @@ msgid "subscription.addToCalendarSyncFailed"
 msgstr "Failed to load"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:779
+msgid "subscription.payments.loadMore"
+msgstr "Load more"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:94
 msgid "subscription.validation.tagTooLong"
 msgstr "A single tag cannot exceed {count} characters."
@@ -1104,6 +1124,11 @@ msgid "import.error.sourceIdDuplicate"
 msgstr "This import file contains duplicate source IDs. Remove duplicates or skip one of them."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:771
+msgid "subscription.payments.advanceToggle"
+msgstr "Also advance next billing date by one cycle"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:25
 msgid "subscription.addToCalendarSyncStatus"
 msgstr "Sync status"
@@ -1137,6 +1162,11 @@ msgstr "weeks"
 #: src/i18n/descriptors/subscription.ts:454
 msgid "import.conflictDescription"
 msgstr "When the same source and source ID already exist, replace the current record or skip it. Replacement overwrites the entire record; if the source has no balance, the existing balance is removed."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:757
+msgid "subscription.merchantAutoRenew"
+msgstr "Merchant auto-renewal"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:170
@@ -1209,6 +1239,11 @@ msgid "subscription.addToCalendar.description.notes"
 msgstr "Notes: {notes}"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:769
+msgid "subscription.payments.note"
+msgstr "Note (optional)"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:202
 msgid "subscription.copy"
 msgstr "Copy"
@@ -1259,14 +1294,29 @@ msgid "subscriptions.advanced.done"
 msgstr "Done"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:768
+msgid "subscription.payments.amount"
+msgstr "Amount paid"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:694
 msgid "dashboard.realTimeRates"
 msgstr "Live exchange rates ({currency})"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:766
+msgid "subscription.payments.paidAt"
+msgstr "Payment date"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:118
 msgid "subscription.costSharing.title"
 msgstr "Family sharing"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:767
+msgid "subscription.payments.periodDate"
+msgstr "Billing period (optional)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:485
@@ -1369,6 +1419,11 @@ msgid "subscriptions.exportMenu"
 msgstr "Export subscriptions"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:772
+msgid "subscription.payments.advancePreview"
+msgstr "Will advance from {from} to {to}"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:293
 msgid "subscriptions.bulkVisibilityConfirmSelected"
 msgstr "Update public visibility for the {count} selected subscriptions."
@@ -1399,6 +1454,11 @@ msgid "aiRecognition.streamStatus.stopped"
 msgstr "Stopped"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:760
+msgid "subscription.merchantAutoRenew.disabled"
+msgstr "Disabled"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:28
 msgid "subscription.addToCalendarSyncEnabled"
 msgstr "Enabled"
@@ -1412,6 +1472,11 @@ msgstr "Complete"
 #: src/i18n/descriptors/subscription.ts:53
 msgid "subscription.addToCalendarOpenSystemResult"
 msgstr "Tried to open the system calendar; if it did not open, copy the URL and add it manually."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:759
+msgid "subscription.merchantAutoRenew.enabled"
+msgstr "Enabled"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:657
@@ -1437,6 +1502,11 @@ msgstr "Elapsed {seconds}s"
 #: src/i18n/descriptors/subscription.ts:584
 msgid "aiRecognition.streamDraftsSeen"
 msgstr "Drafts seen"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:776
+msgid "subscription.payments.success"
+msgstr "Payment record saved"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:210
@@ -1702,6 +1772,11 @@ msgstr "Manual renewal"
 #: src/i18n/descriptors/subscription.ts:6
 msgid "subscription.balanceDescription"
 msgstr "Manually recorded prepaid funds. Not deducted automatically or included in spending."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:773
+msgid "subscription.payments.manualNextBillingDate"
+msgstr "Custom next billing date (optional)"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:101
@@ -2044,6 +2119,11 @@ msgid "aiRecognition.imageOptimizeFailed"
 msgstr "This image could not be optimized. Choose a smaller, clear screenshot."
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:778
+msgid "subscription.payments.loadFailed"
+msgstr "Failed to load payment history. Please retry."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:213
 msgid "subscription.renew.invalidDate"
 msgstr "Cannot calculate the renewal date. Check the subscription status, dates and billing cycle."
@@ -2127,6 +2207,11 @@ msgstr "No upcoming renewals or expiries"
 #: src/i18n/descriptors/subscription.ts:638
 msgid "statistics.noSubscriptionData"
 msgstr "No subscription data"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:777
+msgid "subscription.payments.empty"
+msgstr "No payment or renewal records yet"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:201
@@ -2262,6 +2347,11 @@ msgstr "Spending trend details for the next 12 months"
 #: src/i18n/descriptors/subscription.ts:661
 msgid "statistics.trendCashflow"
 msgstr "Upcoming charges"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:761
+msgid "subscription.merchantAutoRenew.unknown"
+msgstr "Unknown"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:499
@@ -2644,6 +2734,11 @@ msgid "import.logoClear"
 msgstr "Clear Logo"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:782
+msgid "subscription.payments.clearDate"
+msgstr "Clear date"
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:317
 msgid "subscriptions.clearFilters"
 msgstr "Clear filters"
@@ -2734,6 +2829,11 @@ msgid "aiRecognition.elapsedFinal"
 msgstr "Took {seconds}s"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:774
+msgid "subscription.payments.manualNextBillingDateHelp"
+msgstr "Leave empty to keep the current next billing date unchanged."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:324
 msgid "subscriptions.category.apply"
 msgstr "Apply"
@@ -2787,6 +2887,11 @@ msgstr "Confirm add"
 #: src/i18n/descriptors/subscription.ts:224
 msgid "subscription.renew.submit"
 msgstr "Confirm renewal"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:775
+msgid "subscription.payments.submit"
+msgstr "Save record"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:384
@@ -3179,6 +3284,26 @@ msgid "subscription.addToCalendarRegenerateFailed"
 msgstr "Failed to regenerate subscription link"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:763
+msgid "subscription.payments.record"
+msgstr "Record payment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:764
+msgid "subscription.payments.dialogTitle"
+msgstr "Record payment · {name}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:758
+msgid "subscription.merchantAutoRenewHelp"
+msgstr "Tracks whether the merchant or payment channel has auto-charge enabled, separate from ledger auto-advance above."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:765
+msgid "subscription.payments.dialogDescription"
+msgstr "Log an actual payment or renewal and optionally advance the next billing date."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:5
 msgid "subscription.balanceEnabled"
 msgstr "Track account balance"
@@ -3314,6 +3439,11 @@ msgid "subscription.renew.validation.currencyRequired"
 msgstr "Choose an enabled currency"
 
 #. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:783
+msgid "subscription.payments.validation.paidAtRequired"
+msgstr "Please select the actual payment date."
+
+#. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:753
 msgid "subscription.resumeHelp"
 msgstr "Choose a status and review the billing date and any trial end date."
@@ -3347,6 +3477,11 @@ msgstr "A paid invoice does not prove that the subscription is still active. Cho
 #: src/i18n/descriptors/subscription.ts:8
 msgid "subscription.field.balance"
 msgstr "Account balance"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:780
+msgid "subscription.payments.periodBadge"
+msgstr "Period {date}"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:98
@@ -3472,6 +3607,11 @@ msgstr "Back to input"
 #: src/i18n/descriptors/subscription.ts:675
 msgid "statistics.trendMoreItems"
 msgstr "{count} more subscriptions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/subscription.ts:762
+msgid "subscription.payments.title"
+msgstr "Payment / renewal history"
 
 #. js-lingui-explicit-id
 #: src/i18n/descriptors/subscription.ts:386

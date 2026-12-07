@@ -29,6 +29,10 @@ export type SubscriptionStatus = (typeof SUBSCRIPTION_STATUSES)[number];
 export const BILLING_CYCLES = ["weekly", "monthly", "quarterly", "semi-annual", "annual", "custom", "one-time"] as const;
 export type BillingCycle = (typeof BILLING_CYCLES)[number];
 
+/** 商户侧自动扣款状态三态，独立于账本自身的 `autoRenew` 自动推进日期开关。 */
+export const MERCHANT_AUTO_RENEW_STATES = ["enabled", "disabled", "unknown"] as const;
+export type MerchantAutoRenew = (typeof MERCHANT_AUTO_RENEW_STATES)[number];
+
 /** 自定义扣费周期单位是跨 Go/PocketBase、D1 和前端日期算法的共同契约；产品 API 不允许缺省。 */
 export const CUSTOM_CYCLE_UNITS = ["day", "week", "month", "year"] as const;
 export type CustomCycleUnit = (typeof CUSTOM_CYCLE_UNITS)[number];

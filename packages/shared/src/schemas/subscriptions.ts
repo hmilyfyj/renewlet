@@ -15,6 +15,7 @@ import {
   DISABLED_REMINDER_DAYS,
   INHERIT_REMINDER_DAYS,
   MAX_REMINDER_DAYS,
+  MERCHANT_AUTO_RENEW_STATES,
   REPEAT_REMINDER_INTERVALS,
   REPEAT_REMINDER_WINDOWS,
   SUBSCRIPTION_STATUSES,
@@ -234,6 +235,7 @@ const subscriptionWriteFieldShape = {
   startDate: nullableDateInputSchema,
   nextBillingDate: dateInputSchema,
   autoRenew: z.boolean(),
+  merchantAutoRenew: z.enum(MERCHANT_AUTO_RENEW_STATES).optional(),
   autoCalculateNextBillingDate: z.boolean(),
   trialEndDate: dateInputSchema.nullable().optional(),
   website: optionalUrlSchema,
@@ -359,6 +361,7 @@ const apiSubscriptionCollectionItemShape = {
   // 订阅响应的 date-only 字段由 shared 统一守门；Go、Worker 和前端都不能在本地补解析 ISO datetime。
   nextBillingDate: dateInputSchema,
   autoRenew: z.boolean(),
+  merchantAutoRenew: z.enum(MERCHANT_AUTO_RENEW_STATES).optional(),
   // 集合卡片需要该日期锚点决定“手动续订”是否可用，不能等详情请求后再改变操作菜单。
   autoCalculateNextBillingDate: z.boolean(),
   trialEndDate: dateInputSchema.optional(),

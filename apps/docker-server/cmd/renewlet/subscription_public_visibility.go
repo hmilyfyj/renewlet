@@ -220,7 +220,7 @@ func visibilityTargetFromRecord(record *core.Record) publicVisibilityTarget {
 	return publicVisibilityTarget{record.Id, record.GetString("user"), record.GetBool("publicHidden"), record.GetDateTime("updated").String(), record.GetString("status"), record.GetString("nextBillingDate"), record.GetString("billingCycle"), record.GetInt("oneTimeTermCount")}
 }
 
-func handleSinglePublicVisibilityUpdate(app core.App, e *core.RequestEvent, record *core.Record, target optionalJSONField[bool]) error {
+func handleSinglePublicVisibilityUpdate(app core.App, e *core.RequestEvent, record *core.Record, target optionalJSONField[bool], publicAPI bool) error {
 	if target.Null {
 		return e.BadRequestError(serverText(requestLocale(e.Request), "common.invalidRequestParameters"), nil)
 	}
@@ -234,7 +234,7 @@ func handleSinglePublicVisibilityUpdate(app core.App, e *core.RequestEvent, reco
 		}
 		record = current
 	}
-	return apiSuccessJSON(e, http.StatusOK, subscriptionResponse{Subscription: subscriptionAPIFromRecord(record)})
+	return subscriptionWriteResponse(e, http.StatusOK, record, publicAPI)
 }
 
 func publicVisibilityError(app core.App, e *core.RequestEvent, err error) error {

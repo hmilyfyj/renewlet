@@ -53,6 +53,10 @@ func registerRecordHooks(app core.App) {
 			if err := normalizeSubscriptionRecordWithApp(e.App, e.Record); err != nil {
 				return err
 			}
+		case "subscription_payments":
+			if err := normalizeSubscriptionPaymentRecord(e.App, e.Record); err != nil {
+				return err
+			}
 		case "settings":
 			if err := normalizeSettingsRecord(e.Record); err != nil {
 				return err
@@ -340,6 +344,12 @@ func normalizeSubscriptionRecordWithSettings(record *core.Record, mirrorSettings
 		record.Set("oneTimeTermCount", 0)
 		record.Set("oneTimeTermUnit", "")
 	}
+
+	merchantAutoRenew, err := normalizeMerchantAutoRenew(record.GetString("merchantAutoRenew"))
+	if err != nil {
+		return err
+	}
+	record.Set("merchantAutoRenew", merchantAutoRenew)
 
 	startDate := strings.TrimSpace(record.GetString("startDate"))
 	if startDate != "" {

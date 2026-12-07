@@ -231,9 +231,6 @@ func handleSubscriptionCreate(app core.App, e *core.RequestEvent, publicAPI bool
 	if err != nil {
 		return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 	}
-	if publicAPI && body.PublicHidden.Set {
-		return e.BadRequestError(serverText(locale, "common.invalidRequestParameters"), nil)
-	}
 	collection, err := app.FindCollectionByNameOrId("subscriptions")
 	if err != nil {
 		return e.InternalServerError(serverText(locale, "common.internalError"), err)
@@ -476,6 +473,19 @@ func applySubscriptionWriteRequest(record *core.Record, body subscriptionWriteRe
 	}
 	if err := setBoolRecordField(record, "autoRenew", body.AutoRenew, false); err != nil {
 		return err
+	}
+	if body.MerchantAutoRenew.Set {
+		trimmed := strings.TrimSpace(body.MerchantAutoRenew.Value)
+		if body.MerchantAutoRenew.Null || trimmed == "" {
+			return errors.New("MERCHANT_AUTO_RENEW_INVALID")
+		}
+		normalized, err := normalizeMerchantAutoRenew(trimmed)
+		if err != nil {
+			return err
+		}
+		record.Set("merchantAutoRenew", normalized)
+	} else if create {
+		record.Set("merchantAutoRenew", merchantAutoRenewUnknown)
 	}
 	if err := setBoolRecordField(record, "autoCalculateNextBillingDate", body.AutoCalculateNextBillingDate, create); err != nil {
 		return err

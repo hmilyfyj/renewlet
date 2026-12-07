@@ -25,6 +25,7 @@
     "./schemas/secrets": "./src/schemas/secrets.ts",
     "./schemas/settings": "./src/schemas/settings.ts",
     "./schemas/subscriptions": "./src/schemas/subscriptions.ts",
+    "./schemas/subscription-payments": "./src/schemas/subscription-payments.ts",
     "./schemas/telegram-bot": "./src/schemas/telegram-bot.ts",
     "./schemas/upstream": "./src/schemas/upstream.ts",
     "./schemas/uploads": "./src/schemas/uploads.ts",

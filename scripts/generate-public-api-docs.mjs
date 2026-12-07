@@ -24,12 +24,13 @@ const markdownPath = path.join(rootDir, "docs/public-api.md");
 const goRoutesPath = path.join(rootDir, "apps/docker-server/cmd/renewlet/routes.go");
 const workerRoutesPath = path.join(rootDir, "apps/worker/src/index.ts");
 const publicApiTag = "Public API";
-const publicApiMoneyPropertyNames = new Set(["price", "balance", "customAmount"]);
-const publicApiDateOnlyPropertyNames = new Set(["joinedDate", "startDate", "nextBillingDate", "trialEndDate"]);
+const publicApiMoneyPropertyNames = new Set(["price", "balance", "customAmount", "amount"]);
+const publicApiDateOnlyPropertyNames = new Set(["joinedDate", "startDate", "nextBillingDate", "trialEndDate", "paidAt", "periodDate"]);
 const allowedEmptyComponentSchemaPaths = new Set([
   "components.schemas.PublicApiErrorResponse.properties.error.properties.details",
   "components.schemas.PublicApiSubscriptionsListResponse.properties.data.properties.subscriptions.items.properties.extra.additionalProperties",
   "components.schemas.PublicApiSubscriptionResponse.properties.data.properties.subscription.properties.extra.additionalProperties",
+  "components.schemas.PublicApiSubscriptionPaymentCreateResponse.properties.data.properties.subscription.properties.extra.additionalProperties",
   "components.schemas.PublicApiDueResponse.properties.data.properties.items.items.properties.subscription.properties.extra.additionalProperties",
   "components.schemas.PublicApiSubscriptionCreateBody.properties.extra.additionalProperties",
   "components.schemas.PublicApiSubscriptionUpdateBody.properties.extra.additionalProperties",
@@ -301,7 +302,7 @@ function buildMarkdown() {
     "",
     "# Renewlet Public API",
     "",
-    "Renewlet Public API is scoped to the owner of the token. Tokens are read-only by default. On Docker, select **Allow subscription writes** when creating a token to enable subscription creation and edits. Cloudflare remains read-only.",
+    "Renewlet Public API is scoped to the owner of the token. Tokens are read-only by default. On Docker, select **Allow subscription writes** when creating a token to enable subscription creation, edits (including `publicHidden` and `merchantAutoRenew`), and payment / renewal check-ins. Cloudflare remains read-only.",
     "",
     "Create a token in Settings, then send it as a bearer token:",
     "",

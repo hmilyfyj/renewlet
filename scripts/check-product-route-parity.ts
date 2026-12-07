@@ -62,6 +62,8 @@ function parseWorkerRouteManifest(value: unknown): WorkerRouteManifestEntry[] {
 const runtimeOnly = {
   go: new Set([
     "GET /api/cron/notifications",
+    "GET /api/app/subscriptions/{id}/payments",
+    "POST /api/app/subscriptions/{id}/payments",
     ...publicApiEndpointDocs.filter((endpoint) => "dockerOnly" in endpoint)
       .map((endpoint) => `${endpoint.method.toUpperCase()} ${endpoint.path}`),
   ]),

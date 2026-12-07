@@ -20,12 +20,14 @@ import {
   DISABLED_REMINDER_DAYS,
   INHERIT_REMINDER_DAYS,
   MAX_REMINDER_DAYS,
+  MERCHANT_AUTO_RENEW_STATES as SHARED_MERCHANT_AUTO_RENEW_STATES,
   NOTIFICATION_CHANNELS as SHARED_NOTIFICATION_CHANNELS,
   REPEAT_REMINDER_INTERVALS as SHARED_REPEAT_REMINDER_INTERVALS,
   REPEAT_REMINDER_WINDOWS as SHARED_REPEAT_REMINDER_WINDOWS,
   SUBSCRIPTION_STATUSES as SHARED_SUBSCRIPTION_STATUSES,
   type BillingCycle as SharedBillingCycle,
   type CustomCycleUnit as SharedCustomCycleUnit,
+  type MerchantAutoRenew as SharedMerchantAutoRenew,
   type NotificationChannel as SharedNotificationChannel,
   type RepeatReminderInterval as SharedRepeatReminderInterval,
   type RepeatReminderWindow as SharedRepeatReminderWindow,
@@ -46,6 +48,9 @@ export type BillingCycle = SharedBillingCycle;
 
 export const CUSTOM_CYCLE_UNITS = SHARED_CUSTOM_CYCLE_UNITS;
 export type CustomCycleUnit = SharedCustomCycleUnit;
+
+export const MERCHANT_AUTO_RENEW_STATES = SHARED_MERCHANT_AUTO_RENEW_STATES;
+export type MerchantAutoRenew = SharedMerchantAutoRenew;
 
 export const CATEGORIES = [
   'productivity',

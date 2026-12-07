@@ -152,6 +152,7 @@
                             "startDate": "2026-01-01",
                             "nextBillingDate": "2026-09-01",
                             "autoRenew": false,
+                            "merchantAutoRenew": "unknown",
                             "autoCalculateNextBillingDate": true,
                             "tags": [
                               "dev"
@@ -243,6 +244,8 @@
                 "category": "developer_tools",
                 "status": "active",
                 "nextBillingDate": "2026-09-01",
+                "publicHidden": true,
+                "merchantAutoRenew": "disabled",
                 "autoCalculateNextBillingDate": false,
                 "reminderDays": 3,
                 "repeatReminderEnabled": false,
@@ -277,10 +280,11 @@
                           "category": "developer_tools",
                           "status": "active",
                           "pinned": false,
-                          "publicHidden": false,
+                          "publicHidden": true,
                           "startDate": null,
                           "nextBillingDate": "2026-09-01",
                           "autoRenew": false,
+                          "merchantAutoRenew": "disabled",
                           "autoCalculateNextBillingDate": false,
                           "tags": [
                             "dev"
@@ -419,6 +423,7 @@
                           "startDate": "2026-01-01",
                           "nextBillingDate": "2026-09-01",
                           "autoRenew": false,
+                          "merchantAutoRenew": "unknown",
                           "autoCalculateNextBillingDate": true,
                           "tags": [
                             "dev"
@@ -486,7 +491,7 @@
         ],
         "operationId": "updatePublicApiSubscription",
         "summary": "Edit a subscription (Docker only)",
-        "description": "Docker only. Requires `subscriptions:write`. Send only the fields to change. To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`. Public visibility cannot be changed through this API.",
+        "description": "Docker only. Requires `subscriptions:write`. Send only the fields to change, including `publicHidden` and `merchantAutoRenew` (`enabled`, `disabled`, or `unknown`). To change `status`, include `expectedUpdatedAt` from the current subscription's `updatedAt`.",
         "security": [
           {
             "PublicApiBearer": []
@@ -500,7 +505,9 @@
                 "$ref": "#/components/schemas/PublicApiSubscriptionUpdateBody"
               },
               "example": {
-                "notes": "Managed by automation"
+                "notes": "Managed by automation",
+                "publicHidden": true,
+                "merchantAutoRenew": "enabled"
               }
             }
           }
@@ -544,10 +551,11 @@
                           "category": "developer_tools",
                           "status": "active",
                           "pinned": false,
-                          "publicHidden": false,
+                          "publicHidden": true,
                           "startDate": "2026-01-01",
                           "nextBillingDate": "2026-09-01",
                           "autoRenew": false,
+                          "merchantAutoRenew": "enabled",
                           "autoCalculateNextBillingDate": true,
                           "tags": [
                             "dev"
@@ -661,6 +669,343 @@
                       "error": {
                         "code": "SUBSCRIPTION_EDIT_CONFLICT",
                         "message": "Subscription changed"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/public/v1/subscriptions/{id}/payments": {
+      "get": {
+        "tags": [
+          "Public API"
+        ],
+        "operationId": "listPublicApiSubscriptionPayments",
+        "summary": "List payment history for a subscription (Docker only)",
+        "description": "Docker only. Returns owner-scoped payment / renewal check-in history for one subscription in reverse chronological order (`paidAt DESC, created DESC, id DESC`). Foreign or missing subscription ids return 404.",
+        "security": [
+          {
+            "PublicApiBearer": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id from the list endpoint.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Renewlet subscription id returned by the subscriptions list endpoint."
+            },
+            "example": "sub_01HZY7YQ7EXAMPLE"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "description": "Page size. The default is 50 and the maximum is 100.",
+            "schema": {
+              "default": 50,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            },
+            "example": 20
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "description": "Opaque cursor returned as `data.nextCursor` from the previous page.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 512
+            },
+            "example": "eyJwYWlkQXQiOiIyMDI2LTA5LTAxIiwiY3JlYXRlZEF0IjoiMjAyNi0wOS0wMSAwODowMDowMC4wMDBaIiwiaWQiOiJwYXkifQ=="
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiSubscriptionPaymentsListResponse"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "ok": true,
+                      "data": {
+                        "payments": [
+                          {
+                            "id": "pay_01HZY7YQ7EXAMPLE",
+                            "subscriptionId": "sub_01HZY7YQ7EXAMPLE",
+                            "paidAt": "2026-09-01",
+                            "periodDate": "2026-09-01",
+                            "amount": "12",
+                            "currency": "USD",
+                            "note": "Paid via card",
+                            "source": "api",
+                            "createdAt": "2026-09-01T08:00:00.000Z"
+                          }
+                        ],
+                        "nextCursor": null,
+                        "total": 1
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters or body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_QUERY",
+                        "message": "Invalid request parameters"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, deleted, or unauthorized Public API token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Unauthorized"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource does not exist for the token owner.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Not found"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Public API"
+        ],
+        "operationId": "createPublicApiSubscriptionPayment",
+        "summary": "Record a payment or renewal check-in (Docker only)",
+        "description": "Docker only. Requires `subscriptions:write`. Records a payment/repayment check-in (`source: \"api\"`) and optionally advances `nextBillingDate` by one billing cycle (`advanceNextBillingDate: true`) or sets an explicit `nextBillingDate`.",
+        "security": [
+          {
+            "PublicApiBearer": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PublicApiSubscriptionPaymentCreateBody"
+              },
+              "example": {
+                "paidAt": "2026-09-01",
+                "periodDate": "2026-09-01",
+                "amount": "12",
+                "currency": "USD",
+                "note": "Paid via card",
+                "advanceNextBillingDate": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Subscription id from the list endpoint.",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "description": "Renewlet subscription id returned by the subscriptions list endpoint."
+            },
+            "example": "sub_01HZY7YQ7EXAMPLE"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiSubscriptionPaymentCreateResponse"
+                },
+                "examples": {
+                  "success": {
+                    "value": {
+                      "ok": true,
+                      "data": {
+                        "payment": {
+                          "id": "pay_01HZY7YQ7EXAMPLE",
+                          "subscriptionId": "sub_01HZY7YQ7EXAMPLE",
+                          "paidAt": "2026-09-01",
+                          "periodDate": "2026-09-01",
+                          "amount": "12",
+                          "currency": "USD",
+                          "note": "Paid via card",
+                          "source": "api",
+                          "createdAt": "2026-09-01T08:00:00.000Z"
+                        },
+                        "subscription": {
+                          "id": "sub_01HZY7YQ7EXAMPLE",
+                          "name": "GitHub",
+                          "price": "12",
+                          "currency": "USD",
+                          "balance": "50.123456",
+                          "balanceCurrency": "EUR",
+                          "billingCycle": "monthly",
+                          "category": "developer_tools",
+                          "status": "active",
+                          "pinned": false,
+                          "publicHidden": false,
+                          "startDate": "2026-01-01",
+                          "nextBillingDate": "2026-10-01",
+                          "autoRenew": false,
+                          "merchantAutoRenew": "unknown",
+                          "autoCalculateNextBillingDate": true,
+                          "tags": [
+                            "dev"
+                          ],
+                          "reminderDays": 3,
+                          "repeatReminderEnabled": false,
+                          "repeatReminderInterval": "1h",
+                          "repeatReminderWindow": "72h",
+                          "extra": {},
+                          "createdAt": "2026-08-01T00:00:00.000Z",
+                          "updatedAt": "2026-08-01T00:00:00.000Z"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters or body.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "INVALID_QUERY",
+                        "message": "Invalid request parameters"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, malformed, deleted, or unauthorized Public API token.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "UNAUTHORIZED",
+                        "message": "Unauthorized"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "The token does not allow subscription writes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "FORBIDDEN",
+                        "message": "The token does not allow subscription writes"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "The requested resource does not exist for the token owner.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicApiErrorResponse"
+                },
+                "examples": {
+                  "error": {
+                    "value": {
+                      "error": {
+                        "code": "NOT_FOUND",
+                        "message": "Not found"
                       }
                     }
                   }
@@ -799,6 +1144,7 @@
                               "startDate": "2026-01-01",
                               "nextBillingDate": "2026-09-01",
                               "autoRenew": false,
+                              "merchantAutoRenew": "unknown",
                               "autoCalculateNextBillingDate": true,
                               "tags": [
                                 "dev"
@@ -1087,6 +1433,14 @@
                     },
                     "autoRenew": {
                       "type": "boolean"
+                    },
+                    "merchantAutoRenew": {
+                      "type": "string",
+                      "enum": [
+                        "enabled",
+                        "disabled",
+                        "unknown"
+                      ]
                     },
                     "autoCalculateNextBillingDate": {
                       "type": "boolean"
@@ -1408,6 +1762,14 @@
                   "autoRenew": {
                     "type": "boolean"
                   },
+                  "merchantAutoRenew": {
+                    "type": "string",
+                    "enum": [
+                      "enabled",
+                      "disabled",
+                      "unknown"
+                    ]
+                  },
                   "autoCalculateNextBillingDate": {
                     "type": "boolean"
                   },
@@ -1577,6 +1939,477 @@
               }
             },
             "required": [
+              "subscription"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "PublicApiSubscriptionPaymentsListResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "payments": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "subscriptionId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "paidAt": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                    },
+                    "periodDate": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                    },
+                    "amount": {
+                      "type": "string",
+                      "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+                      "description": "Canonical Renewlet decimal money string. Non-negative, max 1000000000, up to 6 fractional digits, no scientific notation.",
+                      "example": "12.34"
+                    },
+                    "currency": {
+                      "type": "string",
+                      "pattern": "^[A-Z]{3}$"
+                    },
+                    "note": {
+                      "type": "string",
+                      "maxLength": 1000
+                    },
+                    "source": {
+                      "type": "string",
+                      "enum": [
+                        "manual",
+                        "api"
+                      ]
+                    },
+                    "createdAt": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "subscriptionId",
+                    "paidAt",
+                    "amount",
+                    "currency",
+                    "source",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "nextCursor": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "total": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "payments",
+              "nextCursor",
+              "total"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "ok",
+          "data"
+        ],
+        "additionalProperties": false
+      },
+      "PublicApiSubscriptionPaymentCreateResponse": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": true
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "payment": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "subscriptionId": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "paidAt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                  },
+                  "periodDate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                  },
+                  "amount": {
+                    "type": "string",
+                    "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+                    "description": "Canonical Renewlet decimal money string. Non-negative, max 1000000000, up to 6 fractional digits, no scientific notation.",
+                    "example": "12.34"
+                  },
+                  "currency": {
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "note": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "source": {
+                    "type": "string",
+                    "enum": [
+                      "manual",
+                      "api"
+                    ]
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "subscriptionId",
+                  "paidAt",
+                  "amount",
+                  "currency",
+                  "source",
+                  "createdAt"
+                ],
+                "additionalProperties": false
+              },
+              "subscription": {
+                "type": "object",
+                "properties": {
+                  "balance": {
+                    "description": "手动记录的预付账户余额，与订阅价格独立；不自动扣减。未记录时省略，零是有效金额。",
+                    "type": "string",
+                    "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+                    "example": "12.34"
+                  },
+                  "balanceCurrency": {
+                    "description": "余额的 ISO 4217 币种；与 balance 成对返回，不随订阅币种变化。",
+                    "type": "string",
+                    "pattern": "^[A-Z]{3}$"
+                  },
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "logo": {
+                    "type": "string",
+                    "maxLength": 2048
+                  },
+                  "price": {
+                    "type": "string",
+                    "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+                    "description": "Canonical Renewlet decimal money string. Non-negative, max 1000000000, up to 6 fractional digits, no scientific notation.",
+                    "example": "12.34"
+                  },
+                  "currency": {
+                    "type": "string"
+                  },
+                  "billingCycle": {
+                    "type": "string",
+                    "enum": [
+                      "weekly",
+                      "monthly",
+                      "quarterly",
+                      "semi-annual",
+                      "annual",
+                      "custom",
+                      "one-time"
+                    ]
+                  },
+                  "customDays": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  },
+                  "customCycleUnit": {
+                    "type": "string",
+                    "enum": [
+                      "day",
+                      "week",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "oneTimeTermCount": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 3650
+                  },
+                  "oneTimeTermUnit": {
+                    "type": "string",
+                    "enum": [
+                      "day",
+                      "week",
+                      "month",
+                      "year"
+                    ]
+                  },
+                  "category": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "trial",
+                      "active",
+                      "expired",
+                      "paused",
+                      "cancelled"
+                    ]
+                  },
+                  "pinned": {
+                    "type": "boolean"
+                  },
+                  "publicHidden": {
+                    "type": "boolean"
+                  },
+                  "paymentMethod": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "startDate": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "nextBillingDate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                  },
+                  "autoRenew": {
+                    "type": "boolean"
+                  },
+                  "merchantAutoRenew": {
+                    "type": "string",
+                    "enum": [
+                      "enabled",
+                      "disabled",
+                      "unknown"
+                    ]
+                  },
+                  "autoCalculateNextBillingDate": {
+                    "type": "boolean"
+                  },
+                  "trialEndDate": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+                  },
+                  "website": {
+                    "type": "string"
+                  },
+                  "notes": {
+                    "type": "string"
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "reminderDays": {
+                    "type": "integer",
+                    "minimum": -2,
+                    "maximum": 3650
+                  },
+                  "repeatReminderEnabled": {
+                    "type": "boolean"
+                  },
+                  "repeatReminderInterval": {
+                    "type": "string",
+                    "enum": [
+                      "1h",
+                      "3h",
+                      "6h",
+                      "12h",
+                      "24h"
+                    ]
+                  },
+                  "repeatReminderWindow": {
+                    "type": "string",
+                    "enum": [
+                      "24h",
+                      "48h",
+                      "72h",
+                      "full"
+                    ]
+                  },
+                  "costSharing": {
+                    "type": "object",
+                    "properties": {
+                      "enabled": {
+                        "type": "boolean"
+                      },
+                      "splitMode": {
+                        "type": "string",
+                        "enum": [
+                          "equal",
+                          "custom"
+                        ]
+                      },
+                      "members": {
+                        "minItems": 1,
+                        "maxItems": 20,
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "note": {
+                              "type": "string",
+                              "maxLength": 500
+                            },
+                            "joinedDate": {
+                              "type": "string",
+                              "format": "date",
+                              "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                              "description": "Renewlet date-only string in YYYY-MM-DD format. No time or time zone.",
+                              "example": "2026-01-01"
+                            },
+                            "currency": {
+                              "type": "string",
+                              "pattern": "^[A-Z]{3}$"
+                            },
+                            "customAmount": {
+                              "type": "string",
+                              "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+                              "description": "Canonical Renewlet decimal money string. Non-negative, max 1000000000, up to 6 fractional digits, no scientific notation.",
+                              "example": "12.34"
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "collectionReminder": {
+                        "type": "object",
+                        "properties": {
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "reminderDays": {
+                            "type": "integer",
+                            "minimum": -1,
+                            "maximum": 3650
+                          }
+                        },
+                        "required": [
+                          "enabled",
+                          "reminderDays"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "required": [
+                      "enabled",
+                      "splitMode",
+                      "members"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "extra": {
+                    "type": "object",
+                    "propertyNames": {
+                      "type": "string"
+                    },
+                    "additionalProperties": {}
+                  },
+                  "createdAt": {
+                    "type": "string"
+                  },
+                  "updatedAt": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "name",
+                  "price",
+                  "currency",
+                  "billingCycle",
+                  "category",
+                  "status",
+                  "pinned",
+                  "publicHidden",
+                  "startDate",
+                  "nextBillingDate",
+                  "autoRenew",
+                  "autoCalculateNextBillingDate",
+                  "reminderDays",
+                  "repeatReminderEnabled",
+                  "repeatReminderInterval",
+                  "repeatReminderWindow"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "payment",
               "subscription"
             ],
             "additionalProperties": false
@@ -1812,6 +2645,14 @@
                         },
                         "autoRenew": {
                           "type": "boolean"
+                        },
+                        "merchantAutoRenew": {
+                          "type": "string",
+                          "enum": [
+                            "enabled",
+                            "disabled",
+                            "unknown"
+                          ]
                         },
                         "autoCalculateNextBillingDate": {
                           "type": "boolean"
@@ -2144,6 +2985,10 @@
             "default": false,
             "type": "boolean"
           },
+          "publicHidden": {
+            "default": false,
+            "type": "boolean"
+          },
           "paymentMethod": {
             "anyOf": [
               {
@@ -2176,6 +3021,14 @@
           "autoRenew": {
             "default": false,
             "type": "boolean"
+          },
+          "merchantAutoRenew": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "unknown"
+            ]
           },
           "autoCalculateNextBillingDate": {
             "type": "boolean"
@@ -2505,6 +3358,9 @@
           "pinned": {
             "type": "boolean"
           },
+          "publicHidden": {
+            "type": "boolean"
+          },
           "paymentMethod": {
             "anyOf": [
               {
@@ -2536,6 +3392,14 @@
           },
           "autoRenew": {
             "type": "boolean"
+          },
+          "merchantAutoRenew": {
+            "type": "string",
+            "enum": [
+              "enabled",
+              "disabled",
+              "unknown"
+            ]
           },
           "autoCalculateNextBillingDate": {
             "type": "boolean"
@@ -2716,6 +3580,61 @@
             "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
           }
         },
+        "additionalProperties": false
+      },
+      "PublicApiSubscriptionPaymentCreateBody": {
+        "type": "object",
+        "properties": {
+          "paidAt": {
+            "type": "string",
+            "minLength": 1,
+            "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+          },
+          "periodDate": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1,
+                "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "amount": {
+            "type": "string",
+            "pattern": "^(?:(?:0|[1-9][0-9]{0,8})(?:\\.[0-9]{0,5}[1-9])?|1000000000)$",
+            "description": "Canonical Renewlet decimal money string. Non-negative, max 1000000000, up to 6 fractional digits, no scientific notation.",
+            "example": "12.34"
+          },
+          "currency": {
+            "type": "string",
+            "pattern": "^[A-Z]{3}$"
+          },
+          "note": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 1000
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "advanceNextBillingDate": {
+            "type": "boolean"
+          },
+          "nextBillingDate": {
+            "type": "string",
+            "minLength": 1,
+            "description": "日期字符串：必须是 YYYY-MM-DD，不接受带时间或时区的 ISO datetime。"
+          }
+        },
+        "required": [
+          "paidAt"
+        ],
         "additionalProperties": false
       }
     }

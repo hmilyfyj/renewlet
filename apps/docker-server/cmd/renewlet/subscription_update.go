@@ -25,7 +25,7 @@ func handleSubscriptionUpdate(app core.App, e *core.RequestEvent, publicAPI bool
 		return e.BadRequestError(validationErrorMessage(locale, "common.invalidRequestBody", err), err)
 	}
 	patch := body.subscriptionWriteRequest
-	if !patch.HasChanges() || (body.ExpectedUpdatedAt.Set && !patch.Status.Set) || (publicAPI && patch.PublicHidden.Set) {
+	if !patch.HasChanges() || (body.ExpectedUpdatedAt.Set && !patch.Status.Set) {
 		return e.BadRequestError(serverText(locale, "common.invalidRequestParameters"), nil)
 	}
 	withoutVisibility := patch
@@ -35,7 +35,7 @@ func handleSubscriptionUpdate(app core.App, e *core.RequestEvent, publicAPI bool
 		if err != nil {
 			return e.NotFoundError(serverText(locale, "subscription.notFound"), err)
 		}
-		return handleSinglePublicVisibilityUpdate(app, e, record, patch.PublicHidden)
+		return handleSinglePublicVisibilityUpdate(app, e, record, patch.PublicHidden, publicAPI)
 	}
 	var saved *core.Record
 

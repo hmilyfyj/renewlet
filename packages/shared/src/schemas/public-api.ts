@@ -5,6 +5,7 @@ import {
   BILLING_CYCLES,
   CUSTOM_CYCLE_UNITS,
   MAX_REMINDER_DAYS,
+  MERCHANT_AUTO_RENEW_STATES,
   REPEAT_REMINDER_INTERVALS,
   REPEAT_REMINDER_WINDOWS,
   SUBSCRIPTION_STATUSES,
@@ -23,6 +24,7 @@ import {
 } from "./subscriptions";
 import { apiSuccessResponseSchema } from "./api";
 import { okResponseSchema } from "./common";
+import { subscriptionPaymentSchema } from "./subscription-payments";
 
 export const publicApiTokenPlainSchema = z.string().trim().regex(/^rlt_[A-Za-z0-9_-]{43}$/);
 export const publicApiScopeSchema = z.literal("read");
@@ -91,6 +93,7 @@ const publicApiSubscriptionBaseShape = {
   startDate: dateInputSchema.nullable(),
   nextBillingDate: dateInputSchema,
   autoRenew: z.boolean(),
+  merchantAutoRenew: z.enum(MERCHANT_AUTO_RENEW_STATES).optional(),
   autoCalculateNextBillingDate: z.boolean(),
   trialEndDate: dateInputSchema.optional(),
   website: z.string().optional(),
@@ -149,6 +152,14 @@ export const publicApiSubscriptionPayloadSchema = z.object({
 }).strict();
 export const publicApiSubscriptionResponseSchema = apiSuccessResponseSchema(publicApiSubscriptionPayloadSchema);
 
+export const publicApiSubscriptionPaymentCreatePayloadSchema = z.object({
+  payment: subscriptionPaymentSchema,
+  subscription: publicApiSubscriptionSchema,
+}).strict();
+export const publicApiSubscriptionPaymentCreateResponseSchema = apiSuccessResponseSchema(
+  publicApiSubscriptionPaymentCreatePayloadSchema,
+);
+
 export const publicApiStatusPayloadSchema = z.object({
   generatedAt: z.string().trim().min(1),
   total: z.number().int().nonnegative(),
@@ -189,3 +200,4 @@ export type PublicApiSubscriptionResponse = z.infer<typeof publicApiSubscription
 export type PublicApiStatusResponse = z.infer<typeof publicApiStatusPayloadSchema>;
 export type PublicApiDueItem = z.infer<typeof publicApiDueItemSchema>;
 export type PublicApiDueResponse = z.infer<typeof publicApiDuePayloadSchema>;
+export type PublicApiSubscriptionPaymentCreateResponse = z.infer<typeof publicApiSubscriptionPaymentCreatePayloadSchema>;

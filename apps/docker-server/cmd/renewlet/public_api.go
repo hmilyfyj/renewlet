@@ -100,6 +100,7 @@ type publicAPISubscriptionResponse struct {
 	StartDate                    *string                `json:"startDate"`
 	NextBillingDate              string                 `json:"nextBillingDate"`
 	AutoRenew                    bool                   `json:"autoRenew"`
+	MerchantAutoRenew            string                 `json:"merchantAutoRenew"`
 	AutoCalculateNextBillingDate bool                   `json:"autoCalculateNextBillingDate"`
 	TrialEndDate                 *string                `json:"trialEndDate,omitempty"`
 	Website                      *string                `json:"website,omitempty"`
@@ -515,6 +516,7 @@ func publicAPISubscriptionFromRecord(record *core.Record) publicAPISubscriptionR
 		StartDate:                    trimmedSubscriptionString(record.GetString("startDate")),
 		NextBillingDate:              record.GetString("nextBillingDate"),
 		AutoRenew:                    billingCycle != "one-time" && record.GetBool("autoRenew"),
+		MerchantAutoRenew:            merchantAutoRenewForRead(record.GetString("merchantAutoRenew")),
 		AutoCalculateNextBillingDate: record.GetBool("autoCalculateNextBillingDate"),
 		TrialEndDate:                 trimmedSubscriptionString(record.GetString("trialEndDate")),
 		Website:                      trimmedSubscriptionString(record.GetString("website")),

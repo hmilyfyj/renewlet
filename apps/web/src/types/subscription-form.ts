@@ -11,6 +11,7 @@ import type {
   Category,
   CostSharing,
   CustomCycleUnit,
+  MerchantAutoRenew,
   PaymentMethod,
   RepeatReminderInterval,
   RepeatReminderWindow,
@@ -61,6 +62,7 @@ export type SubscriptionFormState = {
   startDate: DateOnly | undefined;
   nextBillingDate: DateOnly | undefined;
   autoRenew: boolean;
+  merchantAutoRenew: MerchantAutoRenew;
   autoCalculate: boolean;
   reminderType: SubscriptionFormReminderType;
   /** `-2/-1` 是 UI 对“不提醒/继承全局提醒”的哨兵值，提交层会转回订阅存储契约。 */
@@ -99,6 +101,7 @@ export function createSubscriptionFormState(
     startDate: undefined,
     nextBillingDate: undefined,
     autoRenew: false,
+    merchantAutoRenew: "unknown",
     autoCalculate: false,
     reminderType: "inherit",
     reminderDays: "-1",

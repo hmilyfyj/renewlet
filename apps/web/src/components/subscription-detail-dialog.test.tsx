@@ -24,6 +24,18 @@ const mocks = vi.hoisted(() => ({
       icon: "/icons/payment-methods/credit_card.svg",
     },
   ],
+  payments: [] as Array<{
+    id: string;
+    subscriptionId: string;
+    paidAt: string;
+    periodDate?: string;
+    amount: string;
+    currency: string;
+    note?: string;
+    source: "manual" | "api";
+    createdAt: string;
+  }>,
+  recordPaymentMutateAsync: vi.fn(),
 }));
 
 vi.mock("@/contexts/CustomConfigContext", () => ({
@@ -62,6 +74,23 @@ vi.mock("@/hooks/use-calendar-feed", () => ({
   useRotateCalendarFeed: () => ({
     isPending: false,
     mutateAsync: vi.fn(),
+  }),
+}));
+
+vi.mock("@/hooks/use-subscription-payments", () => ({
+  useSubscriptionPayments: () => ({
+    payments: mocks.payments,
+    total: mocks.payments.length,
+    isPending: false,
+    isError: false,
+    hasNextPage: false,
+    isFetchingNextPage: false,
+    fetchNextPage: vi.fn(),
+    refetch: vi.fn(),
+  }),
+  useRecordSubscriptionPayment: () => ({
+    isPending: false,
+    mutateAsync: mocks.recordPaymentMutateAsync,
   }),
 }));
 
@@ -370,6 +399,7 @@ describe("SubscriptionDetailDialog", () => {
     expect(within(actions).getAllByRole("button").map((button) => button.textContent)).toEqual([
       "关闭",
       "添加到日历",
+      "记录已还 / 已续",
       "续订",
       "编辑",
     ]);
@@ -453,5 +483,51 @@ describe("SubscriptionDetailDialog", () => {
     expect(category).toHaveClass("min-w-0", "wrap-break-word");
     expect(within(drawer).getAllByRole("button", { name: "关闭" })).toHaveLength(2);
     expect(within(drawer).getByText(/团队年度订阅/)).toBeInTheDocument();
+  });
+
+  it("displays merchant auto-renewal state separately and renders payment history in order", async () => {
+    mocks.payments = [
+      {
+        id: "pay-2",
+        subscriptionId: "sub-1",
+        paidAt: "2026-05-15",
+        periodDate: "2026-05-15",
+        amount: "159",
+        currency: "USD",
+        note: "五月已扣",
+        source: "api",
+        createdAt: "2026-05-15T10:00:00.000Z",
+      },
+      {
+        id: "pay-1",
+        subscriptionId: "sub-1",
+        paidAt: "2026-04-15",
+        amount: "159",
+        currency: "USD",
+        note: "四月已还",
+        source: "manual",
+        createdAt: "2026-04-15T10:00:00.000Z",
+      },
+    ];
+    try {
+      renderDetailDialog({
+        subscription: {
+          ...baseSubscription,
+          autoRenew: false,
+          merchantAutoRenew: "enabled",
+        },
+      });
+      const dialog = screen.getByRole("dialog", { name: "Fastmail" });
+      expect(within(dialog).getByText("手动续订")).toBeInTheDocument();
+      expect(within(dialog).getByTestId("subscription-detail-merchant-auto-renew")).toHaveTextContent("已开启");
+
+      const items = await within(dialog).findAllByTestId("subscription-payment-item");
+      expect(items).toHaveLength(2);
+      expect(items[0]).toHaveTextContent("五月已扣");
+      expect(items[0]).toHaveTextContent("API");
+      expect(items[1]).toHaveTextContent("四月已还");
+    } finally {
+      mocks.payments = [];
+    }
   });
 });

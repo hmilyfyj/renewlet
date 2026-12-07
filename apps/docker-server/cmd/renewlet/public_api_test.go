@@ -318,10 +318,16 @@ func TestPublicAPISubscriptionWritesRequireOptInAndOwnership(t *testing.T) {
 	request(http.MethodPatch, detailPath, patch, readOnly, http.StatusForbidden)
 	request(http.MethodPatch, detailPath, patch, otherWriter, http.StatusNotFound)
 	request(http.MethodPatch, detailPath, `{"name":"Invalid","user":"someone-else"}`, writerAuth, http.StatusBadRequest)
-	request(http.MethodPatch, detailPath, `{"publicHidden":true}`, writerAuth, http.StatusBadRequest)
-	updated := request(http.MethodPatch, detailPath, patch, writerAuth, http.StatusOK)
+	request(http.MethodPatch, detailPath, `{"merchantAutoRenew":"invalid"}`, writerAuth, http.StatusBadRequest)
+	request(http.MethodPatch, detailPath, `{"merchantAutoRenew":null}`, writerAuth, http.StatusBadRequest)
+	hidden := request(http.MethodPatch, detailPath, `{"publicHidden":true}`, writerAuth, http.StatusOK)
+	hiddenRow := decodeAPISuccessDataForTest[publicAPISubscriptionEnvelope](t, hidden.Body.Bytes()).Subscription
+	if !hiddenRow.PublicHidden || hiddenRow.MerchantAutoRenew != "unknown" {
+		t.Fatalf("expected publicHidden=true and merchantAutoRenew=unknown, got %#v", hiddenRow)
+	}
+	updated := request(http.MethodPatch, detailPath, `{"name":"Renamed Plan","merchantAutoRenew":"enabled"}`, writerAuth, http.StatusOK)
 	updatedRow := decodeAPISuccessDataForTest[publicAPISubscriptionEnvelope](t, updated.Body.Bytes()).Subscription
-	if updatedRow.Name != "Renamed Plan" || updatedRow.Price != "12.5" {
+	if updatedRow.Name != "Renamed Plan" || updatedRow.Price != "12.5" || updatedRow.MerchantAutoRenew != "enabled" || !updatedRow.PublicHidden {
 		t.Fatalf("unexpected updated subscription: %#v", updatedRow)
 	}
 	read := request(http.MethodGet, detailPath, "", readOnly, http.StatusOK)
