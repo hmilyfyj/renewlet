@@ -12,10 +12,12 @@ import {
   DISABLED_REMINDER_DAYS,
   INHERIT_REMINDER_DAYS,
 } from "@/types/subscription";
-import { AddToCalendarDialog } from "@/components/add-to-calendar-dialog";
 import { preloadRenewSubscriptionDialog } from "@/components/renew-subscription-dialog-loader";
 import { SubscriptionLogo } from "@/components/subscription-logo";
 
+const LazyAddToCalendarDialog = lazy(() =>
+  import("@/components/add-to-calendar-dialog").then((module) => ({ default: module.AddToCalendarDialog })),
+);
 const LazySubscriptionPaymentHistory = lazy(() =>
   import("@/components/subscription-payment-history").then((module) => ({ default: module.SubscriptionPaymentHistory })),
 );
@@ -602,12 +604,14 @@ export function SubscriptionDetailDialog({
         </Dialog>
       )}
       {showAddToCalendarDialog ? (
-        <AddToCalendarDialog
-          open={showAddToCalendarDialog}
-          onOpenChange={handleAddToCalendarOpenChange}
-          subscription={calendarSubscription}
-          loadingPreview={calendarSubscription}
-        />
+        <Suspense fallback={null}>
+          <LazyAddToCalendarDialog
+            open={showAddToCalendarDialog}
+            onOpenChange={handleAddToCalendarOpenChange}
+            subscription={calendarSubscription}
+            loadingPreview={calendarSubscription}
+          />
+        </Suspense>
       ) : null}
       {showRecordPaymentDialog ? (
         <Suspense fallback={null}>
