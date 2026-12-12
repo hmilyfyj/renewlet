@@ -152,6 +152,7 @@ export function SettingsScreen() {
 
               <AccountSettingsSection
                 id="settings-account"
+                oidcEnabled={controller.oidcEnabled === true}
                 className={SETTINGS_SECTION_SCROLL_CLASS}
                 accountEmail={accountEmail}
                 canManageUsers={canManageUsers}
@@ -174,6 +175,7 @@ export function SettingsScreen() {
 
               <AccessSecuritySection
                 id="settings-access-security"
+                oidcEnabled={controller.oidcEnabled}
                 className={SETTINGS_SECTION_SCROLL_CLASS}
                 controller={authSecurity}
               />
@@ -295,7 +297,7 @@ export function SettingsScreen() {
                 type="button"
                 className="relative bg-primary text-primary-foreground hover:bg-primary-glow"
                 onClick={handleSaveChanges}
-                disabled={isSavingSettings || Boolean(monthlyBudgetError)}
+                disabled={isSavingSettings || Boolean(monthlyBudgetError || controller.emailCopyErrors)}
                 aria-busy={isSavingSettings ? true : undefined}
               >
                 <LoadingButtonContent loading={isSavingSettings} loadingLabel={t("common.saving")}>
