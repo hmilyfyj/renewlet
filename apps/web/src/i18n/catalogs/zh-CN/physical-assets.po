@@ -1,0 +1,608 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2027-01-02 03:10+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: zh-CN\n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:11
+msgid "physicalAssets.overview.countRatio"
+msgstr "{active} / {total} 件"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:14
+msgid "physicalAssets.overview.perDay"
+msgstr "{amount}/天"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:24
+msgid "physicalAssets.status.countLabel"
+msgstr "{status} {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:77
+msgid "physicalAssets.form.imageUrlPlaceholder"
+msgstr "https://example.com/item.png"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:36
+msgid "physicalAssets.group.moveUp"
+msgstr "上移"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:37
+msgid "physicalAssets.group.moveDown"
+msgstr "下移"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:87
+msgid "physicalAssets.form.groupNone"
+msgstr "不分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:106
+msgid "physicalAssets.form.validation.imageUnsupported"
+msgstr "仅支持 PNG、WebP 或 JPEG 图片"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:13
+msgid "physicalAssets.overview.dailyCostHint"
+msgstr "仅计服役中"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:31
+msgid "physicalAssets.group.namePlaceholder"
+msgstr "例如：Apple 全家桶、极简书桌"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:85
+msgid "physicalAssets.form.namePlaceholder"
+msgstr "例如：MacBook Pro 14、Sony A7C2"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:20
+msgid "physicalAssets.status.all"
+msgstr "全部"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:25
+msgid "physicalAssets.group.all"
+msgstr "全部"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:17
+msgid "physicalAssets.overview.investmentMode.net"
+msgstr "净投入"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:30
+msgid "physicalAssets.group.nameLabel"
+msgstr "分组名称"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:40
+msgid "physicalAssets.group.created"
+msgstr "分组已创建"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:42
+msgid "physicalAssets.group.deleted"
+msgstr "分组已删除"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:41
+msgid "physicalAssets.group.updated"
+msgstr "分组已更新"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:19
+msgid "physicalAssets.overview.switchInvestmentMode"
+msgstr "切换总投入统计口径"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:114
+msgid "physicalAssets.transition.previewBreakEven"
+msgstr "刚好回本，单件日均记为 ¥0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:29
+msgid "physicalAssets.group.dialogDescription"
+msgstr "创建、重命名或调整物品分组顺序；删除分组不会删除组内物品。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:39
+msgid "physicalAssets.group.deleteConfirmDescription"
+msgstr "删除「{name}」后，该分组下的物品会转为未分组，不会被删除。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:38
+msgid "physicalAssets.group.deleteConfirmTitle"
+msgstr "删除分组？"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:116
+msgid "physicalAssets.delete.confirmTitle"
+msgstr "删除这件物品？"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:123
+msgid "physicalAssets.error.loadFailed"
+msgstr "加载实物资产失败"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:54
+msgid "physicalAssets.card.soldSummary"
+msgstr "卖 {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:93
+msgid "physicalAssets.form.soldDateLabel"
+msgstr "卖出日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:103
+msgid "physicalAssets.form.validation.soldDateBeforePurchase"
+msgstr "卖出日期不能早于购入日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:94
+msgid "physicalAssets.form.soldPriceLabel"
+msgstr "卖出金额"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:16
+msgid "physicalAssets.overview.investmentMode.historical"
+msgstr "历史总投入"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:32
+msgid "physicalAssets.group.iconLabel"
+msgstr "图标（可选）"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:105
+msgid "physicalAssets.form.validation.imageTooLarge"
+msgstr "图片大小不能超过 5MB"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:81
+msgid "physicalAssets.form.imageStyle.card"
+msgstr "圆角卡片"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:68
+msgid "physicalAssets.form.description"
+msgstr "填写物品价格与购入日期，支持透明抠图直接粘贴上传。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:95
+msgid "physicalAssets.form.notesLabel"
+msgstr "备注（可选）"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:76
+msgid "physicalAssets.form.imageUrlLabel"
+msgstr "外部图片链接（可选）"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:33
+msgid "physicalAssets.group.iconPlaceholder"
+msgstr "如 🍎"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:4
+msgid "physicalAssets.pageTitle"
+msgstr "实物资产"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:117
+msgid "physicalAssets.delete.confirmDescription"
+msgstr "将永久删除「{name}」及其上传的图片，无法撤销。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:78
+msgid "physicalAssets.form.imageStyleLabel"
+msgstr "展示风格"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:122
+msgid "physicalAssets.toast.imagePasted"
+msgstr "已从剪贴板载入图片"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:23
+msgid "physicalAssets.status.sold"
+msgstr "已卖出"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:56
+msgid "physicalAssets.card.breakEvenBadge"
+msgstr "已回本"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:113
+msgid "physicalAssets.transition.previewProfit"
+msgstr "已回本并盈利 {amount}，单件日均记为 ¥0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:18
+msgid "physicalAssets.overview.recoveredHint"
+msgstr "已回血 {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:43
+msgid "physicalAssets.group.duplicateName"
+msgstr "已存在同名分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:53
+msgid "physicalAssets.card.usedDays"
+msgstr "已用 {days} 天"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:52
+msgid "physicalAssets.sort.usedDaysDesc"
+msgstr "已用天数最多"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:82
+msgid "physicalAssets.form.transparencyDetected"
+msgstr "已识别透明背景，自动启用贴纸白边"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:22
+msgid "physicalAssets.status.retired"
+msgstr "已退役"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:89
+msgid "physicalAssets.form.currencyLabel"
+msgstr "币种"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:12
+msgid "physicalAssets.overview.dailyCost"
+msgstr "当前总日均"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:91
+msgid "physicalAssets.form.statusLabel"
+msgstr "当前状态"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:63
+msgid "physicalAssets.empty.filteredTitle"
+msgstr "当前筛选条件下没有物品"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:60
+msgid "physicalAssets.card.reactivateAction"
+msgstr "恢复服役中"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:86
+msgid "physicalAssets.form.groupLabel"
+msgstr "所属分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:112
+msgid "physicalAssets.transition.previewDaily"
+msgstr "折算日均：{amount}/天（共 {days} 天）"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:45
+msgid "physicalAssets.sort.label"
+msgstr "排序"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:44
+msgid "physicalAssets.filter.searchPlaceholder"
+msgstr "搜索物品名称或备注..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:71
+msgid "physicalAssets.form.imageFormatHint"
+msgstr "支持 PNG / WebP / JPEG（≤ 5MB），透明图自动渲染白色贴纸描边"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:75
+msgid "physicalAssets.form.imageUrlToggle"
+msgstr "改用图片链接"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:27
+msgid "physicalAssets.group.new"
+msgstr "新建分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:47
+msgid "physicalAssets.sort.dailyCostAsc"
+msgstr "日均从低到高"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:46
+msgid "physicalAssets.sort.dailyCostDesc"
+msgstr "日均从高到低"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:83
+msgid "physicalAssets.form.opaqueDetected"
+msgstr "普通不透明照片，自动以圆角卡片展示"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:57
+msgid "physicalAssets.card.moreActions"
+msgstr "更多操作"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:21
+msgid "physicalAssets.status.active"
+msgstr "服役中"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:26
+msgid "physicalAssets.group.ungrouped"
+msgstr "未分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:59
+msgid "physicalAssets.card.sellAction"
+msgstr "标记已卖出"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:58
+msgid "physicalAssets.card.retireAction"
+msgstr "标记已退役"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:110
+msgid "physicalAssets.transition.sellTitle"
+msgstr "标记物品为已卖出"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:108
+msgid "physicalAssets.transition.retireTitle"
+msgstr "标记物品为已退役"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:62
+msgid "physicalAssets.empty.description"
+msgstr "添加你的数码、家居或出行装备，按天看清每件物品的真实持有成本。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:34
+msgid "physicalAssets.group.addAction"
+msgstr "添加分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:66
+msgid "physicalAssets.form.createTitle"
+msgstr "添加实物资产"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:6
+msgid "physicalAssets.addAsset"
+msgstr "添加物品"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:65
+msgid "physicalAssets.empty.clearFilters"
+msgstr "清空筛选"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:70
+msgid "physicalAssets.form.imageDropHint"
+msgstr "点击上传、拖拽或直接 Ctrl/Cmd+V 粘贴抠图"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:84
+msgid "physicalAssets.form.nameLabel"
+msgstr "物品名称"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:69
+msgid "physicalAssets.form.imageLabel"
+msgstr "物品图片"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:120
+msgid "physicalAssets.toast.deleted"
+msgstr "物品已删除"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:119
+msgid "physicalAssets.toast.updated"
+msgstr "物品已更新"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:118
+msgid "physicalAssets.toast.created"
+msgstr "物品已添加"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:121
+msgid "physicalAssets.toast.statusUpdated"
+msgstr "状态已更新"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:10
+msgid "physicalAssets.overview.holdingCount"
+msgstr "现持 / 总件数"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:15
+msgid "physicalAssets.overview.investmentMode.current"
+msgstr "现持总投入"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:115
+msgid "physicalAssets.transition.confirm"
+msgstr "确认流转"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:74
+msgid "physicalAssets.form.removeImage"
+msgstr "移除图片"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:8
+msgid "physicalAssets.manageGroups"
+msgstr "管理分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:28
+msgid "physicalAssets.group.dialogTitle"
+msgstr "管理合集与分组"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:67
+msgid "physicalAssets.form.editTitle"
+msgstr "编辑实物资产"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:7
+msgid "physicalAssets.editAsset"
+msgstr "编辑物品"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:79
+msgid "physicalAssets.form.imageStyle.auto"
+msgstr "自动识别"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:73
+msgid "physicalAssets.form.cropImage"
+msgstr "裁剪"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:111
+msgid "physicalAssets.transition.sellDescription"
+msgstr "记录「{name}」的卖出日期与回血金额，单件日均将按净投入折算。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:5
+msgid "physicalAssets.pageSubtitle"
+msgstr "记录每一件陪伴你的物品，动态追踪日均持有成本"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:96
+msgid "physicalAssets.form.notesPlaceholder"
+msgstr "记录购买渠道、配置或保修信息..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:64
+msgid "physicalAssets.empty.filteredDescription"
+msgstr "试试切换分组、状态或清空搜索关键词。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:107
+msgid "physicalAssets.form.validation.imageUrlInvalid"
+msgstr "请输入有效的 http(s) 图片地址"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:104
+msgid "physicalAssets.form.validation.soldPriceInvalid"
+msgstr "请输入有效的卖出金额"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:98
+msgid "physicalAssets.form.validation.priceInvalid"
+msgstr "请输入有效的购入价格"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:97
+msgid "physicalAssets.form.validation.nameRequired"
+msgstr "请输入物品名称"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:102
+msgid "physicalAssets.form.validation.soldDateRequired"
+msgstr "请选择卖出日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:99
+msgid "physicalAssets.form.validation.purchaseDateRequired"
+msgstr "请选择购入日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:100
+msgid "physicalAssets.form.validation.retiredDateRequired"
+msgstr "请选择退役日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:51
+msgid "physicalAssets.sort.priceAsc"
+msgstr "购入价从低到高"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:50
+msgid "physicalAssets.sort.priceDesc"
+msgstr "购入价从高到低"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:88
+msgid "physicalAssets.form.purchasePriceLabel"
+msgstr "购入价格"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:90
+msgid "physicalAssets.form.purchaseDateLabel"
+msgstr "购入日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:48
+msgid "physicalAssets.sort.purchaseDateDesc"
+msgstr "购入日期最新"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:49
+msgid "physicalAssets.sort.purchaseDateAsc"
+msgstr "购入日期最早"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:80
+msgid "physicalAssets.form.imageStyle.sticker"
+msgstr "贴纸白边"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:9
+msgid "physicalAssets.overview.title"
+msgstr "资产总览"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:55
+msgid "physicalAssets.card.profitBadge"
+msgstr "赚 {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:35
+msgid "physicalAssets.group.empty"
+msgstr "还没有自定义分组，可以在上方添加一个合集。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:61
+msgid "physicalAssets.empty.title"
+msgstr "还没有记录任何实物资产"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:92
+msgid "physicalAssets.form.retiredDateLabel"
+msgstr "退役日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:101
+msgid "physicalAssets.form.validation.retiredDateBeforePurchase"
+msgstr "退役日期不能早于购入日期"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:109
+msgid "physicalAssets.transition.retireDescription"
+msgstr "退役日期将冻结「{name}」的已用天数与单件日均成本。"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:72
+msgid "physicalAssets.form.uploadImage"
+msgstr "选择图片"

@@ -57,6 +57,14 @@ func registerRecordHooks(app core.App) {
 			if err := normalizeSubscriptionPaymentRecord(e.App, e.Record); err != nil {
 				return err
 			}
+		case "physical_asset_groups":
+			if err := normalizePhysicalAssetGroupRecord(e.Record); err != nil {
+				return err
+			}
+		case "physical_assets":
+			if err := normalizePhysicalAssetRecord(e.App, e.Record); err != nil {
+				return err
+			}
 		case "settings":
 			if err := normalizeSettingsRecord(e.Record); err != nil {
 				return err

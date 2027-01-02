@@ -7,6 +7,7 @@ import { messages as error } from "../catalogs/en-US/error.po";
 import { messages as labels } from "../catalogs/en-US/labels.po";
 import { messages as legal } from "../catalogs/en-US/legal.po";
 import { messages as notification } from "../catalogs/en-US/notification.po";
+import { messages as physicalAssets } from "../catalogs/en-US/physical-assets.po";
 import { messages as publicStatus } from "../catalogs/en-US/public-status.po";
 import { messages as settingsAccessSecurity } from "../catalogs/en-US/settings-access-security.po";
 import { messages as settings } from "../catalogs/en-US/settings.po";
@@ -21,6 +22,7 @@ export const messages = {
   ...labels,
   ...legal,
   ...notification,
+  ...physicalAssets,
   ...publicStatus,
   ...settingsAccessSecurity,
   ...settings,

@@ -27,6 +27,7 @@ const domains = [
   "legal",
   "custom-config",
   "subscription",
+  "physical-assets",
   "auth",
   "settings",
   "settings-access-security",

@@ -58,11 +58,14 @@ vi.mock("@/i18n/I18nProvider", () => ({
         "app.tagline": "订阅管理助手",
         "header.logout": "退出登录",
         "header.toggleTheme": "切换主题",
+        "nav.assets": "物品",
         "nav.calendar": "日历",
         "nav.dashboard": "仪表盘",
+        "nav.dashboardShort": "概览",
         "nav.settings": "设置",
         "nav.statistics": "统计",
         "nav.subscriptions": "订阅",
+        "nav.subscriptionsShort": "订阅",
         "system.badgeUpdate": "可更新到 v{version}",
         "system.badgeVersion": "v{version}",
         "system.buildType": "构建类型",
@@ -297,6 +300,11 @@ describe("Header system version entry", () => {
     const subscriptionLabel = within(subscriptionLink).getByText("订阅");
     expect(subscriptionLabel).toHaveClass("whitespace-nowrap");
     expect(subscriptionLabel).not.toHaveClass("sr-only", "xl:not-sr-only");
+
+    const mobileLinks = within(mobileNav).getAllByRole("link");
+    expect(mobileLinks).toHaveLength(6);
+    expect(mobileLinks[2]).toHaveAttribute("href", "/assets");
+    expect(mobileLinks[2]).toHaveTextContent("物品");
   });
 
   it("uses the shared brand mark contract in the header", () => {

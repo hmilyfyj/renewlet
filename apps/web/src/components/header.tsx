@@ -11,7 +11,7 @@
 
 import Link, { NavLink } from '@/components/router-link';
 import { useRouter } from '@/lib/router';
-import { LayoutDashboard, List, CalendarDays, BarChart3, Settings, Sun, Moon, LogOut } from 'lucide-react';
+import { LayoutDashboard, List, Package, CalendarDays, BarChart3, Settings, Sun, Moon, LogOut } from 'lucide-react';
 import { useState } from 'react';
 import type { ReactNode } from 'react';
 import type { SubscriptionFormSubmission } from '@/types/subscription';
@@ -37,12 +37,13 @@ interface HeaderProps {
   subscriptionActions?: ReactNode;
 }
 
-type NavIconKey = "dashboard" | "subscriptions" | "calendar" | "statistics" | "settings";
+type NavIconKey = "dashboard" | "subscriptions" | "assets" | "calendar" | "statistics" | "settings";
 
-/** 导航项配置：路径 / 文案 / 图标 key。 */
-const navItems: Array<{ path: string; labelKey: MessageKey; icon: NavIconKey }> = [
-  { path: '/', labelKey: 'nav.dashboard', icon: "dashboard" },
-  { path: '/subscriptions', labelKey: 'nav.subscriptions', icon: "subscriptions" },
+/** 导航项配置：路径 / 文案 / 窄屏短标 / 图标 key（实物资产置于第 3 位）。 */
+const navItems: Array<{ path: string; labelKey: MessageKey; mobileLabelKey?: MessageKey; icon: NavIconKey }> = [
+  { path: '/', labelKey: 'nav.dashboard', mobileLabelKey: 'nav.dashboardShort', icon: "dashboard" },
+  { path: '/subscriptions', labelKey: 'nav.subscriptions', mobileLabelKey: 'nav.subscriptionsShort', icon: "subscriptions" },
+  { path: '/assets', labelKey: 'nav.assets', icon: "assets" },
   { path: '/calendar', labelKey: 'nav.calendar', icon: "calendar" },
   { path: '/statistics', labelKey: 'nav.statistics', icon: "statistics" },
   { path: '/settings', labelKey: 'nav.settings', icon: "settings" },
@@ -54,6 +55,8 @@ function renderNavIcon(icon: NavIconKey, className: string) {
       return <LayoutDashboard className={className} />;
     case "subscriptions":
       return <List className={className} />;
+    case "assets":
+      return <Package className={className} />;
     case "calendar":
       return <CalendarDays className={className} />;
     case "statistics":
@@ -166,17 +169,18 @@ export function Header({ onAddSubscription, availableTags, subscriptionActions }
         </div>
       </div>
 
-      {/* 移动端导航 */}
+      {/* 移动端导航（6 格短标紧凑布局） */}
       <nav className={headerLayout.mobileNav} data-testid="app-header-mobile-nav">
         {navItems.map((item) => (
           <NavLink
             key={item.path}
             href={item.path}
             end={item.path === "/"}
+            title={t(item.labelKey)}
             className={({ isActive }) => getHeaderMobileNavLinkClass(isActive)}
           >
             {renderNavIcon(item.icon, headerLayout.mobileNavIcon)}
-            {t(item.labelKey)}
+            <span className={headerLayout.mobileNavLabel}>{t(item.mobileLabelKey ?? item.labelKey)}</span>
           </NavLink>
         ))}
       </nav>
