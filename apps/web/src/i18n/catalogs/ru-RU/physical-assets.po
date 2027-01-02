@@ -1,0 +1,614 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2027-01-02 03:10+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: ru-RU\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:11
+msgid "physicalAssets.overview.countRatio"
+msgstr "{active} / {total} шт."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:14
+msgid "physicalAssets.overview.perDay"
+msgstr "{amount}/день"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:24
+msgid "physicalAssets.status.countLabel"
+msgstr "{status} {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:77
+msgid "physicalAssets.form.imageUrlPlaceholder"
+msgstr "https://example.com/item.png"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:36
+msgid "physicalAssets.group.moveUp"
+msgstr "Выше"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:37
+msgid "physicalAssets.group.moveDown"
+msgstr "Ниже"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:87
+msgid "physicalAssets.form.groupNone"
+msgstr "Без группы"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:106
+msgid "physicalAssets.form.validation.imageUnsupported"
+msgstr "Поддерживаются только PNG, WebP и JPEG"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:13
+msgid "physicalAssets.overview.dailyCostHint"
+msgstr "Только активные вещи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:31
+msgid "physicalAssets.group.namePlaceholder"
+msgstr "Например: Apple, Рабочий стол"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:85
+msgid "physicalAssets.form.namePlaceholder"
+msgstr "Например: MacBook Pro 14, Sony A7C2"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:20
+msgid "physicalAssets.status.all"
+msgstr "Все"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:25
+msgid "physicalAssets.group.all"
+msgstr "Все"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:17
+msgid "physicalAssets.overview.investmentMode.net"
+msgstr "Чистые вложения"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:30
+msgid "physicalAssets.group.nameLabel"
+msgstr "Название группы"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:40
+msgid "physicalAssets.group.created"
+msgstr "Группа создана"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:42
+msgid "physicalAssets.group.deleted"
+msgstr "Группа удалена"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:41
+msgid "physicalAssets.group.updated"
+msgstr "Группа обновлена"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:19
+msgid "physicalAssets.overview.switchInvestmentMode"
+msgstr "Переключить режим подсчета вложений"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:114
+msgid "physicalAssets.transition.previewBreakEven"
+msgstr "Окупилось в ноль, дневная стоимость: 0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:29
+msgid "physicalAssets.group.dialogDescription"
+msgstr "Создавайте, переименовывайте и сортируйте группы. Удаление группы не удаляет вещи."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:39
+msgid "physicalAssets.group.deleteConfirmDescription"
+msgstr "Вещи из группы «{name}» останутся без группы и не будут удалены."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:38
+msgid "physicalAssets.group.deleteConfirmTitle"
+msgstr "Удалить группу?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:116
+msgid "physicalAssets.delete.confirmTitle"
+msgstr "Удалить эту вещь?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:123
+msgid "physicalAssets.error.loadFailed"
+msgstr "Не удалось загрузить список вещей"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:54
+msgid "physicalAssets.card.soldSummary"
+msgstr "Прод. {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:93
+msgid "physicalAssets.form.soldDateLabel"
+msgstr "Дата продажи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:103
+msgid "physicalAssets.form.validation.soldDateBeforePurchase"
+msgstr "Дата продажи не может быть раньше даты покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:94
+msgid "physicalAssets.form.soldPriceLabel"
+msgstr "Цена продажи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:16
+msgid "physicalAssets.overview.investmentMode.historical"
+msgstr "Всего потрачено"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:32
+msgid "physicalAssets.group.iconLabel"
+msgstr "Иконка (необязательно)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:105
+msgid "physicalAssets.form.validation.imageTooLarge"
+msgstr "Размер изображения не должен превышать 5 МБ"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:81
+msgid "physicalAssets.form.imageStyle.card"
+msgstr "Карточка"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:68
+msgid "physicalAssets.form.description"
+msgstr "Укажите цену и дату покупки. Можно вставлять вырезанные PNG напрямую из буфера."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:95
+msgid "physicalAssets.form.notesLabel"
+msgstr "Заметки (необязательно)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:76
+msgid "physicalAssets.form.imageUrlLabel"
+msgstr "Внешняя ссылка на фото (необязательно)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:33
+msgid "physicalAssets.group.iconPlaceholder"
+msgstr "Напр. 🍎"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:4
+msgid "physicalAssets.pageTitle"
+msgstr "Вещи и активы"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:117
+msgid "physicalAssets.delete.confirmDescription"
+msgstr "«{name}» и загруженное изображение будут удалены навсегда."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:78
+msgid "physicalAssets.form.imageStyleLabel"
+msgstr "Стиль отображения"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:122
+msgid "physicalAssets.toast.imagePasted"
+msgstr "Изображение вставлено из буфера"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:23
+msgid "physicalAssets.status.sold"
+msgstr "Продано"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:56
+msgid "physicalAssets.card.breakEvenBadge"
+msgstr "В ноль"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:113
+msgid "physicalAssets.transition.previewProfit"
+msgstr "Прибыль {amount}, дневная стоимость: 0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:18
+msgid "physicalAssets.overview.recoveredHint"
+msgstr "Возврат {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:43
+msgid "physicalAssets.group.duplicateName"
+msgstr "Группа с таким названием уже существует"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:53
+msgid "physicalAssets.card.usedDays"
+msgstr "{days} дн."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:52
+msgid "physicalAssets.sort.usedDaysDesc"
+msgstr "Дней использования: больше"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:82
+msgid "physicalAssets.form.transparencyDetected"
+msgstr "Обнаружен прозрачный фон — применен стиль стикера"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:22
+msgid "physicalAssets.status.retired"
+msgstr "В архиве"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:89
+msgid "physicalAssets.form.currencyLabel"
+msgstr "Валюта"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:12
+msgid "physicalAssets.overview.dailyCost"
+msgstr "Текущий расход в день"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:91
+msgid "physicalAssets.form.statusLabel"
+msgstr "Статус"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:63
+msgid "physicalAssets.empty.filteredTitle"
+msgstr "Ничего не найдено"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:60
+msgid "physicalAssets.card.reactivateAction"
+msgstr "Вернуть в строй"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:86
+msgid "physicalAssets.form.groupLabel"
+msgstr "Группа"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:112
+msgid "physicalAssets.transition.previewDaily"
+msgstr "Дневная стоимость: {amount}/день ({days} дн.)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:45
+msgid "physicalAssets.sort.label"
+msgstr "Сортировка"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:44
+msgid "physicalAssets.filter.searchPlaceholder"
+msgstr "Поиск по названию или заметкам..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:71
+msgid "physicalAssets.form.imageFormatHint"
+msgstr "PNG / WebP / JPEG (≤ 5 МБ). Прозрачные фото автоматически получают белую обводку-стикер."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:75
+msgid "physicalAssets.form.imageUrlToggle"
+msgstr "Указать ссылку"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:27
+msgid "physicalAssets.group.new"
+msgstr "Новая группа"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:47
+msgid "physicalAssets.sort.dailyCostAsc"
+msgstr "Расход в день: по возрастанию"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:46
+msgid "physicalAssets.sort.dailyCostDesc"
+msgstr "Расход в день: по убыванию"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:83
+msgid "physicalAssets.form.opaqueDetected"
+msgstr "Обычное фото — применена скругленная карточка"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:57
+msgid "physicalAssets.card.moreActions"
+msgstr "Действия"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:21
+msgid "physicalAssets.status.active"
+msgstr "В строю"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:26
+msgid "physicalAssets.group.ungrouped"
+msgstr "Без группы"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:59
+msgid "physicalAssets.card.sellAction"
+msgstr "Отметить проданным"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:58
+msgid "physicalAssets.card.retireAction"
+msgstr "Отправить в архив"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:110
+msgid "physicalAssets.transition.sellTitle"
+msgstr "Отметить вещь проданной"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:108
+msgid "physicalAssets.transition.retireTitle"
+msgstr "Отправить вещь в архив"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:62
+msgid "physicalAssets.empty.description"
+msgstr "Добавьте технику и личные вещи, чтобы видеть реальную стоимость владения за день."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:34
+msgid "physicalAssets.group.addAction"
+msgstr "Добавить группу"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:66
+msgid "physicalAssets.form.createTitle"
+msgstr "Добавить вещь"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:6
+msgid "physicalAssets.addAsset"
+msgstr "Добавить вещь"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:65
+msgid "physicalAssets.empty.clearFilters"
+msgstr "Сбросить фильтры"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:70
+msgid "physicalAssets.form.imageDropHint"
+msgstr "Нажмите, перетащите файл или вставьте через Ctrl/Cmd+V"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:84
+msgid "physicalAssets.form.nameLabel"
+msgstr "Название"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:69
+msgid "physicalAssets.form.imageLabel"
+msgstr "Изображение"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:120
+msgid "physicalAssets.toast.deleted"
+msgstr "Вещь удалена"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:119
+msgid "physicalAssets.toast.updated"
+msgstr "Вещь обновлена"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:118
+msgid "physicalAssets.toast.created"
+msgstr "Вещь добавлена"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:121
+msgid "physicalAssets.toast.statusUpdated"
+msgstr "Статус обновлен"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:10
+msgid "physicalAssets.overview.holdingCount"
+msgstr "В использовании / Всего"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:15
+msgid "physicalAssets.overview.investmentMode.current"
+msgstr "Текущие вложения"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:115
+msgid "physicalAssets.transition.confirm"
+msgstr "Подтвердить"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:74
+msgid "physicalAssets.form.removeImage"
+msgstr "Удалить фото"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:8
+msgid "physicalAssets.manageGroups"
+msgstr "Группы"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:28
+msgid "physicalAssets.group.dialogTitle"
+msgstr "Управление коллекциями и группами"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:67
+msgid "physicalAssets.form.editTitle"
+msgstr "Редактировать вещь"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:7
+msgid "physicalAssets.editAsset"
+msgstr "Редактировать вещь"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:79
+msgid "physicalAssets.form.imageStyle.auto"
+msgstr "Авто"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:73
+msgid "physicalAssets.form.cropImage"
+msgstr "Обрезать"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:111
+msgid "physicalAssets.transition.sellDescription"
+msgstr "Укажите дату и сумму продажи «{name}» для пересчета чистой дневной стоимости."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:5
+msgid "physicalAssets.pageSubtitle"
+msgstr "Учет личных вещей и динамический расчет стоимости владения в день"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:96
+msgid "physicalAssets.form.notesPlaceholder"
+msgstr "Магазин, комплектация, гарантия..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:64
+msgid "physicalAssets.empty.filteredDescription"
+msgstr "Попробуйте выбрать другую группу, статус или очистить поиск."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:107
+msgid "physicalAssets.form.validation.imageUrlInvalid"
+msgstr "Введите корректный http(s) URL изображения"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:104
+msgid "physicalAssets.form.validation.soldPriceInvalid"
+msgstr "Введите корректную цену продажи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:98
+msgid "physicalAssets.form.validation.priceInvalid"
+msgstr "Введите корректную цену покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:97
+msgid "physicalAssets.form.validation.nameRequired"
+msgstr "Введите название вещи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:102
+msgid "physicalAssets.form.validation.soldDateRequired"
+msgstr "Выберите дату продажи"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:99
+msgid "physicalAssets.form.validation.purchaseDateRequired"
+msgstr "Выберите дату покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:100
+msgid "physicalAssets.form.validation.retiredDateRequired"
+msgstr "Выберите дату вывода"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:51
+msgid "physicalAssets.sort.priceAsc"
+msgstr "Цена: по возрастанию"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:50
+msgid "physicalAssets.sort.priceDesc"
+msgstr "Цена: по убыванию"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:88
+msgid "physicalAssets.form.purchasePriceLabel"
+msgstr "Цена покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:90
+msgid "physicalAssets.form.purchaseDateLabel"
+msgstr "Дата покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:48
+msgid "physicalAssets.sort.purchaseDateDesc"
+msgstr "Дата покупки: сначала новые"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:49
+msgid "physicalAssets.sort.purchaseDateAsc"
+msgstr "Дата покупки: сначала старые"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:80
+msgid "physicalAssets.form.imageStyle.sticker"
+msgstr "Стикер"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:9
+msgid "physicalAssets.overview.title"
+msgstr "Обзор активов"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:55
+msgid "physicalAssets.card.profitBadge"
+msgstr "+{amount} доход"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:35
+msgid "physicalAssets.group.empty"
+msgstr "Пользовательских групп пока нет. Добавьте первую выше."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:61
+msgid "physicalAssets.empty.title"
+msgstr "Вещей пока нет"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:92
+msgid "physicalAssets.form.retiredDateLabel"
+msgstr "Дата вывода"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:101
+msgid "physicalAssets.form.validation.retiredDateBeforePurchase"
+msgstr "Дата вывода не может быть раньше даты покупки"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:109
+msgid "physicalAssets.transition.retireDescription"
+msgstr "Дата вывода зафиксирует число дней и дневную стоимость для «{name}»."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:72
+msgid "physicalAssets.form.uploadImage"
+msgstr "Выбрать файл"

@@ -1,0 +1,41 @@
+/* 实物资产模块专属样式：仅随 /assets 懒加载，不增加首屏与其他路由 CSS 体积。 */
+.physical-asset-stage {
+  background:
+    radial-gradient(circle at 50% 40%, hsl(var(--primary) / 0.06), transparent 72%),
+    hsl(var(--secondary) / 0.55);
+}
+
+.dark .physical-asset-stage {
+  background:
+    radial-gradient(circle at 50% 40%, hsl(var(--primary) / 0.12), transparent 72%),
+    hsl(var(--secondary) / 0.7);
+}
+
+/* 透明背景抠图自动渲染白色贴纸描边与轻投影，零外部依赖还原贴纸质感。 */
+.physical-asset-sticker-image {
+  filter:
+    drop-shadow(0 0 1px hsl(0 0% 100%))
+    drop-shadow(2px 0 0 hsl(0 0% 100%))
+    drop-shadow(-2px 0 0 hsl(0 0% 100%))
+    drop-shadow(0 2px 0 hsl(0 0% 100%))
+    drop-shadow(0 -2px 0 hsl(0 0% 100%))
+    drop-shadow(1.5px 1.5px 0 hsl(0 0% 100%))
+    drop-shadow(-1.5px 1.5px 0 hsl(0 0% 100%))
+    drop-shadow(1.5px -1.5px 0 hsl(0 0% 100%))
+    drop-shadow(-1.5px -1.5px 0 hsl(0 0% 100%))
+    drop-shadow(0 6px 12px hsl(220 30% 12% / 0.16));
+}
+
+.dark .physical-asset-sticker-image {
+  filter:
+    drop-shadow(0 0 1px hsl(0 0% 100% / 0.96))
+    drop-shadow(2px 0 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(-2px 0 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(0 2px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(0 -2px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(1.5px 1.5px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(-1.5px 1.5px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(1.5px -1.5px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(-1.5px -1.5px 0 hsl(0 0% 100% / 0.96))
+    drop-shadow(0 8px 16px hsl(0 0% 0% / 0.48));
+}

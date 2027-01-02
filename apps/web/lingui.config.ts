@@ -7,6 +7,7 @@ const catalogDomains = [
   "legal",
   "custom-config",
   "subscription",
+  "physical-assets",
   "auth",
   "settings",
   "settings-access-security",

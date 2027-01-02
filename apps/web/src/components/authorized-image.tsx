@@ -37,10 +37,13 @@ interface AuthorizedImageCacheEntry {
 const authorizedImageCache = new Map<string, AuthorizedImageCacheEntry>();
 
 function isPrivateAssetUrl(src: string): boolean {
-  if (src.startsWith("/api/app/assets/")) return true;
+  if (src.startsWith("/api/app/assets/") || src.startsWith("/api/app/physical-assets/")) return true;
   try {
     const url = new URL(src, window.location.origin);
-    return url.origin === window.location.origin && url.pathname.startsWith("/api/app/assets/");
+    return url.origin === window.location.origin && (
+      url.pathname.startsWith("/api/app/assets/")
+      || url.pathname.startsWith("/api/app/physical-assets/")
+    );
   } catch {
     return false;
   }

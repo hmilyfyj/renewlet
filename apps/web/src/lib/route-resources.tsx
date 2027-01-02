@@ -34,6 +34,7 @@ interface RouteResource {
 const loadPrivateAppShell = () => import("@/components/private-app-shell");
 const loadDashboard = () => import("@/pages/dashboard");
 const loadSubscriptions = () => import("@/pages/subscriptions");
+const loadAssets = () => import("@/pages/assets");
 const loadCalendar = () => import("@/pages/calendar");
 const loadStatistics = () => import("@/pages/statistics");
 const loadSettings = () => import("@/pages/settings");
@@ -97,6 +98,12 @@ export const routeResources = {
     load: loadSubscriptions,
     fallback: SubscriptionsRouteFallback,
     loadData: loadSubscriptionsData,
+    usesPrivateShell: true,
+  },
+  assets: {
+    path: "/assets",
+    load: loadAssets,
+    fallback: SubscriptionsRouteFallback,
     usesPrivateShell: true,
   },
   calendar: {

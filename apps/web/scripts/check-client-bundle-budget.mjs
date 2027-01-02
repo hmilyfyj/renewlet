@@ -18,6 +18,7 @@ const catalogEntryKey = (locale) => `src/i18n/catalog-loaders/${locale}.ts`;
 const privateRouteKeys = new Set([
   "src/pages/dashboard.tsx",
   "src/pages/subscriptions.tsx",
+  "src/pages/assets.tsx",
   "src/pages/calendar.tsx",
   "src/pages/statistics.tsx",
   "src/pages/settings.tsx",

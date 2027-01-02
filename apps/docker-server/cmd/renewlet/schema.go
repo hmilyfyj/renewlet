@@ -32,6 +32,8 @@ const (
 var schemaAutodateCollections = []string{
 	"subscriptions",
 	"subscription_payments",
+	"physical_asset_groups",
+	"physical_assets",
 	"subscription_scheduler_states",
 	"settings",
 	"custom_configs",
@@ -99,6 +101,9 @@ func ensureCollectionsSchema(app core.App) error {
 		return err
 	}
 	if err := ensureAssetsCollection(app, users); err != nil {
+		return err
+	}
+	if err := ensurePhysicalAssetsSchema(app, users); err != nil {
 		return err
 	}
 	if err := ensureNotificationJobsCollection(app, users); err != nil {

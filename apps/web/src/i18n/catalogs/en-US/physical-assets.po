@@ -1,0 +1,614 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2027-01-02 03:10+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en-US\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:11
+msgid "physicalAssets.overview.countRatio"
+msgstr "{active} / {total} items"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:14
+msgid "physicalAssets.overview.perDay"
+msgstr "{amount}/day"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:24
+msgid "physicalAssets.status.countLabel"
+msgstr "{status} {count}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:77
+msgid "physicalAssets.form.imageUrlPlaceholder"
+msgstr "https://example.com/item.png"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:36
+msgid "physicalAssets.group.moveUp"
+msgstr "Move up"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:37
+msgid "physicalAssets.group.moveDown"
+msgstr "Move down"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:87
+msgid "physicalAssets.form.groupNone"
+msgstr "Ungrouped"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:106
+msgid "physicalAssets.form.validation.imageUnsupported"
+msgstr "Only PNG, WebP, or JPEG images are supported"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:13
+msgid "physicalAssets.overview.dailyCostHint"
+msgstr "Active items only"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:31
+msgid "physicalAssets.group.namePlaceholder"
+msgstr "e.g., Apple Ecosystem, Desk Setup"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:85
+msgid "physicalAssets.form.namePlaceholder"
+msgstr "e.g., MacBook Pro 14, Sony A7C2"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:20
+msgid "physicalAssets.status.all"
+msgstr "All"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:25
+msgid "physicalAssets.group.all"
+msgstr "All"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:17
+msgid "physicalAssets.overview.investmentMode.net"
+msgstr "Net Investment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:30
+msgid "physicalAssets.group.nameLabel"
+msgstr "Group Name"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:40
+msgid "physicalAssets.group.created"
+msgstr "Group created"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:42
+msgid "physicalAssets.group.deleted"
+msgstr "Group deleted"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:41
+msgid "physicalAssets.group.updated"
+msgstr "Group updated"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:19
+msgid "physicalAssets.overview.switchInvestmentMode"
+msgstr "Switch investment calculation mode"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:114
+msgid "physicalAssets.transition.previewBreakEven"
+msgstr "Broke even; daily cost recorded as 0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:29
+msgid "physicalAssets.group.dialogDescription"
+msgstr "Create, rename, or reorder item groups. Deleting a group keeps its items ungrouped."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:39
+msgid "physicalAssets.group.deleteConfirmDescription"
+msgstr "Items in \"{name}\" will become ungrouped and will not be deleted."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:38
+msgid "physicalAssets.group.deleteConfirmTitle"
+msgstr "Delete group?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:116
+msgid "physicalAssets.delete.confirmTitle"
+msgstr "Delete this item?"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:123
+msgid "physicalAssets.error.loadFailed"
+msgstr "Failed to load physical assets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:54
+msgid "physicalAssets.card.soldSummary"
+msgstr "Sold {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:93
+msgid "physicalAssets.form.soldDateLabel"
+msgstr "Sold Date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:103
+msgid "physicalAssets.form.validation.soldDateBeforePurchase"
+msgstr "Sold date cannot be earlier than purchase date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:94
+msgid "physicalAssets.form.soldPriceLabel"
+msgstr "Sold Price"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:16
+msgid "physicalAssets.overview.investmentMode.historical"
+msgstr "Total Historical"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:32
+msgid "physicalAssets.group.iconLabel"
+msgstr "Icon (optional)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:105
+msgid "physicalAssets.form.validation.imageTooLarge"
+msgstr "Image must be 5MB or smaller"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:81
+msgid "physicalAssets.form.imageStyle.card"
+msgstr "Rounded Card"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:68
+msgid "physicalAssets.form.description"
+msgstr "Enter price and purchase date. Paste transparent cutouts directly for sticker outlines."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:95
+msgid "physicalAssets.form.notesLabel"
+msgstr "Notes (optional)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:76
+msgid "physicalAssets.form.imageUrlLabel"
+msgstr "External Image URL (optional)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:33
+msgid "physicalAssets.group.iconPlaceholder"
+msgstr "e.g. 🍎"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:4
+msgid "physicalAssets.pageTitle"
+msgstr "Physical Assets"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:117
+msgid "physicalAssets.delete.confirmDescription"
+msgstr "This permanently deletes \"{name}\" and its uploaded image."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:78
+msgid "physicalAssets.form.imageStyleLabel"
+msgstr "Display Style"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:122
+msgid "physicalAssets.toast.imagePasted"
+msgstr "Image pasted from clipboard"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:23
+msgid "physicalAssets.status.sold"
+msgstr "Sold"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:56
+msgid "physicalAssets.card.breakEvenBadge"
+msgstr "Break-even"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:113
+msgid "physicalAssets.transition.previewProfit"
+msgstr "Profit of {amount}; daily cost recorded as 0"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:18
+msgid "physicalAssets.overview.recoveredHint"
+msgstr "Recovered {amount}"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:43
+msgid "physicalAssets.group.duplicateName"
+msgstr "A group with this name already exists"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:53
+msgid "physicalAssets.card.usedDays"
+msgstr "Used {days}d"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:52
+msgid "physicalAssets.sort.usedDaysDesc"
+msgstr "Days used: Most"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:82
+msgid "physicalAssets.form.transparencyDetected"
+msgstr "Transparent background detected — sticker outline enabled"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:22
+msgid "physicalAssets.status.retired"
+msgstr "Retired"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:89
+msgid "physicalAssets.form.currencyLabel"
+msgstr "Currency"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:12
+msgid "physicalAssets.overview.dailyCost"
+msgstr "Current Daily Cost"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:91
+msgid "physicalAssets.form.statusLabel"
+msgstr "Status"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:63
+msgid "physicalAssets.empty.filteredTitle"
+msgstr "No matching items"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:60
+msgid "physicalAssets.card.reactivateAction"
+msgstr "Return to In Use"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:86
+msgid "physicalAssets.form.groupLabel"
+msgstr "Group"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:112
+msgid "physicalAssets.transition.previewDaily"
+msgstr "Daily cost: {amount}/day ({days} days)"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:45
+msgid "physicalAssets.sort.label"
+msgstr "Sort"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:44
+msgid "physicalAssets.filter.searchPlaceholder"
+msgstr "Search item name or notes..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:71
+msgid "physicalAssets.form.imageFormatHint"
+msgstr "PNG / WebP / JPEG (≤ 5MB). Transparent cutouts automatically get a white sticker outline."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:75
+msgid "physicalAssets.form.imageUrlToggle"
+msgstr "Use Image URL"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:27
+msgid "physicalAssets.group.new"
+msgstr "New Group"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:47
+msgid "physicalAssets.sort.dailyCostAsc"
+msgstr "Daily cost: Low to High"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:46
+msgid "physicalAssets.sort.dailyCostDesc"
+msgstr "Daily cost: High to Low"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:83
+msgid "physicalAssets.form.opaqueDetected"
+msgstr "Opaque photo detected — rounded card style applied"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:57
+msgid "physicalAssets.card.moreActions"
+msgstr "More actions"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:21
+msgid "physicalAssets.status.active"
+msgstr "In Use"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:26
+msgid "physicalAssets.group.ungrouped"
+msgstr "Ungrouped"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:59
+msgid "physicalAssets.card.sellAction"
+msgstr "Mark as Sold"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:58
+msgid "physicalAssets.card.retireAction"
+msgstr "Mark as Retired"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:110
+msgid "physicalAssets.transition.sellTitle"
+msgstr "Mark Item as Sold"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:108
+msgid "physicalAssets.transition.retireTitle"
+msgstr "Mark Item as Retired"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:62
+msgid "physicalAssets.empty.description"
+msgstr "Add your devices, gear, or everyday items to see their true daily cost."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:34
+msgid "physicalAssets.group.addAction"
+msgstr "Add Group"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:66
+msgid "physicalAssets.form.createTitle"
+msgstr "Add Physical Asset"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:6
+msgid "physicalAssets.addAsset"
+msgstr "Add Item"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:65
+msgid "physicalAssets.empty.clearFilters"
+msgstr "Clear filters"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:70
+msgid "physicalAssets.form.imageDropHint"
+msgstr "Click to upload, drag & drop, or press Ctrl/Cmd+V to paste"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:84
+msgid "physicalAssets.form.nameLabel"
+msgstr "Item Name"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:69
+msgid "physicalAssets.form.imageLabel"
+msgstr "Item Image"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:120
+msgid "physicalAssets.toast.deleted"
+msgstr "Item deleted"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:119
+msgid "physicalAssets.toast.updated"
+msgstr "Item updated"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:118
+msgid "physicalAssets.toast.created"
+msgstr "Item added"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:121
+msgid "physicalAssets.toast.statusUpdated"
+msgstr "Status updated"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:10
+msgid "physicalAssets.overview.holdingCount"
+msgstr "Active / Total"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:15
+msgid "physicalAssets.overview.investmentMode.current"
+msgstr "Active Investment"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:115
+msgid "physicalAssets.transition.confirm"
+msgstr "Confirm"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:74
+msgid "physicalAssets.form.removeImage"
+msgstr "Remove Image"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:8
+msgid "physicalAssets.manageGroups"
+msgstr "Manage Groups"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:28
+msgid "physicalAssets.group.dialogTitle"
+msgstr "Manage Collections & Groups"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:67
+msgid "physicalAssets.form.editTitle"
+msgstr "Edit Physical Asset"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:7
+msgid "physicalAssets.editAsset"
+msgstr "Edit Item"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:79
+msgid "physicalAssets.form.imageStyle.auto"
+msgstr "Auto Detect"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:73
+msgid "physicalAssets.form.cropImage"
+msgstr "Crop"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:111
+msgid "physicalAssets.transition.sellDescription"
+msgstr "Record the sale date and price for \"{name}\" to calculate net daily cost."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:5
+msgid "physicalAssets.pageSubtitle"
+msgstr "Track your belongings and daily ownership cost over time"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:96
+msgid "physicalAssets.form.notesPlaceholder"
+msgstr "Store, configuration, warranty, or notes..."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:64
+msgid "physicalAssets.empty.filteredDescription"
+msgstr "Try switching groups, status filters, or clearing your search."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:107
+msgid "physicalAssets.form.validation.imageUrlInvalid"
+msgstr "Please enter a valid http(s) image URL"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:104
+msgid "physicalAssets.form.validation.soldPriceInvalid"
+msgstr "Please enter a valid sold price"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:98
+msgid "physicalAssets.form.validation.priceInvalid"
+msgstr "Please enter a valid purchase price"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:97
+msgid "physicalAssets.form.validation.nameRequired"
+msgstr "Please enter an item name"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:102
+msgid "physicalAssets.form.validation.soldDateRequired"
+msgstr "Please select a sold date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:99
+msgid "physicalAssets.form.validation.purchaseDateRequired"
+msgstr "Please select a purchase date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:100
+msgid "physicalAssets.form.validation.retiredDateRequired"
+msgstr "Please select a retired date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:51
+msgid "physicalAssets.sort.priceAsc"
+msgstr "Price: Low to High"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:50
+msgid "physicalAssets.sort.priceDesc"
+msgstr "Price: High to Low"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:88
+msgid "physicalAssets.form.purchasePriceLabel"
+msgstr "Purchase Price"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:90
+msgid "physicalAssets.form.purchaseDateLabel"
+msgstr "Purchase Date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:48
+msgid "physicalAssets.sort.purchaseDateDesc"
+msgstr "Purchase date: Newest"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:49
+msgid "physicalAssets.sort.purchaseDateAsc"
+msgstr "Purchase date: Oldest"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:80
+msgid "physicalAssets.form.imageStyle.sticker"
+msgstr "Sticker Outline"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:9
+msgid "physicalAssets.overview.title"
+msgstr "Asset Overview"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:55
+msgid "physicalAssets.card.profitBadge"
+msgstr "+{amount} profit"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:35
+msgid "physicalAssets.group.empty"
+msgstr "No custom groups yet. Create one above to organize your items."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:61
+msgid "physicalAssets.empty.title"
+msgstr "No physical assets yet"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:92
+msgid "physicalAssets.form.retiredDateLabel"
+msgstr "Retired Date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:101
+msgid "physicalAssets.form.validation.retiredDateBeforePurchase"
+msgstr "Retired date cannot be earlier than purchase date"
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:109
+msgid "physicalAssets.transition.retireDescription"
+msgstr "Freezes days used and daily cost for \"{name}\" on the retired date."
+
+#. js-lingui-explicit-id
+#: src/i18n/descriptors/physical-assets.ts:72
+msgid "physicalAssets.form.uploadImage"
+msgstr "Choose Image"
