@@ -251,7 +251,7 @@ describe("SubscriptionCalendar dialogs", () => {
     fireEvent.click(screen.getByRole("button", { name: "Fastmail" }));
     fireEvent.click(screen.getByRole("button", { name: "添加到日历" }));
 
-    expect(screen.getByRole("dialog", { name: "添加到日历" })).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "添加到日历" })).toBeInTheDocument();
     expect(screen.getByText("为「Fastmail」选择持续同步，或单次添加到日历。")).toBeInTheDocument();
     const generateButton = screen.getByRole("button", { name: "生成订阅链接" });
     expect(generateButton).toHaveClass("bg-primary");
